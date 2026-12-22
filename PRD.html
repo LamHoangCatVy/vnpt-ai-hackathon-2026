@@ -1,0 +1,685 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OneGovAI · Cấp bản sao Giấy khai sinh</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:80px;scroll-behavior:smooth}body{margin:0;background:#f6f6f1;color:#183437;font:16px/1.66 system-ui,sans-serif}header{position:sticky;top:0;z-index:2;background:#0b3438;color:white;padding:16px 5vw;display:flex;gap:24px;align-items:center}header strong{margin-right:auto;letter-spacing:.04em}header a{color:#dcf0e9;text-decoration:none;font-size:14px}header a.on{color:#ffcd76;border-bottom:2px solid}main{display:grid;grid-template-columns:240px minmax(0,920px);gap:5vw;max-width:1340px;padding:42px 4vw;margin:auto}nav{position:sticky;top:94px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:13px}nav a{display:block;color:#385453;text-decoration:none;padding:6px 10px;border-left:2px solid #dbdfd8}nav a:hover{background:#e1ebe3}nav a.h2{font-weight:750;color:#0c5551;margin-top:14px;border-color:#13716b}article{min-width:0}h1,h2,h3{line-height:1.24;text-wrap:balance}h1{font-size:clamp(34px,4vw,57px);letter-spacing:-.045em;margin:0 0 16px}h1+p{font-size:14px;color:#536663}h1+p+p,blockquote{padding:22px 26px;background:#e1eee9;border-left:4px solid #18786b;margin:26px 0;border-radius:0 10px 10px 0}h2{margin-top:56px;border-top:2px solid #105c5e;padding-top:22px;color:#0b5456;font-size:30px}h3{font-size:21px;margin-top:38px}a{color:#066760;text-underline-offset:3px}section{overflow:auto;margin:22px 0}table{border-spacing:0;width:100%;min-width:650px;background:white;font-size:14px;line-height:1.55;border:1px solid #d8e0dc;border-radius:10px;overflow:hidden}th,td{text-align:left;vertical-align:top;padding:13px 14px}th{background:#15474a;color:white}td{border-top:1px solid #e1e6df}td:first-child{font-weight:650;min-width:92px}tr:nth-child(even){background:#f0f5f1}li{margin:12px 0}img{display:block;width:100%;height:auto}details{border:1px solid #c9d9d2;background:white;border-radius:10px;margin:24px 0}summary{padding:18px;color:#125e58;cursor:pointer;font-weight:650}
+@media(max-width:910px){main{display:block;padding:25px 5vw}nav{display:none}header{gap:12px}header a{font-size:12px}}
+@media print{body{background:white;font-size:10pt}main{display:block;padding:0}header,nav{display:none}section{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:6px}th{color:black;background:#ddd}tr,details{break-inside:avoid}h2,h3{break-after:avoid}h2{break-before:page}details img{max-height:80vh}a{color:inherit}}
+</style><body><header><strong>OneGovAI</strong><a class="on" href="PRD.html">PRD</a><a class="" href="Hackathon.html">Hackathon</a><a href="PRD.md">Markdown ↗</a></header><main><nav><a class="h2" href="#m0">1. Back Office · Điều hành và xử lý hồ sơ</a><a class="h3" href="#m1">BO-01 · Tài khoản, thẩm quyền và tuyến quản lý</a><a class="h3" href="#m2">BO-02 · Cấu hình quy trình trước khi nhận hồ sơ</a><a class="h3" href="#m3">BO-03 · Hàng đợi và bàn làm việc</a><a class="h3" href="#m4">BO-04 · Vòng đời một hồ sơ</a><a class="h3" href="#m5">BO-05 · Trả nội bộ, bổ sung và từ chối</a><a class="h3" href="#m6">BO-06 · Hạn, xác nhận và sự cố tích hợp</a><a class="h2" href="#m7">2. Front App · Nộp, theo dõi và nhận kết quả</a><a class="h3" href="#m8">FA-01 · Nộp đúng trường hợp</a><a class="h3" href="#m9">FA-02 · Tiến độ và reporting line</a><a class="h3" href="#m10">FA-03 · Sửa đúng mục và phản hồi biểu mẫu</a><a class="h3" href="#m11">FA-04 · Cam kết dữ liệu giữa hai giao diện</a><a class="h2" href="#m12">3. Audit · Truy vết và báo cáo hiệu quả</a><a class="h3" href="#m13">AU-01 · Dữ liệu lưu trong cơ sở dữ liệu</a><a class="h3" href="#m14">AU-02 · Tra cứu của kiểm soát viên</a><a class="h3" href="#m15">AU-03 · Báo cáo và xuất dữ liệu</a><a class="h3" href="#m16">AU-04 · Kịch bản nghiệm thu liên thông</a></nav><article><h1>OneGovAI · Cấp bản sao Giấy khai sinh</h1>
+<p>Tài liệu yêu cầu sản phẩm · Phiên bản 1.0 · 22/12/2026 · Dự thảo để duyệt nghiệp vụ</p>
+<p><strong>Quyết định sản phẩm.</strong> Một hồ sơ có một mã xuyên suốt. Cổng công chức giao việc và ghi nhận quyết định. Cổng người dân lấy tiến độ từ chính tuyến công việc đó. Kiểm soát viên có thể dựng lại ai đã làm gì, dựa trên phiên bản tài liệu nào và người dân đã thấy nội dung gì.</p>
+<p><strong>Tình huống xuyên suốt.</strong> Chị An được mẹ ủy quyền xin hai bản sao Giấy khai sinh của mẹ. Ảnh trang 1 bị cắt mất chữ ký. Sau khi An thay ảnh, công chức tiếp nhận, đối chiếu dữ liệu và gửi biểu mẫu cho An kiểm tra. Người ký trả dự thảo vì chuyên viên chọn nhầm số lượng bản. Chuyên viên sửa, trình lại và cơ quan trả đúng hai bản. An chỉ phải bổ sung giấy tờ một lần.</p>
+<section><table>
+<thead>
+<tr>
+<th>Phạm vi</th>
+<th>Ưu tiên và điều kiện hoàn thành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 · Back Office</td>
+<td>P0. Từ tiếp nhận đến giao kết quả, mỗi bước có người chịu trách nhiệm, căn cứ, quyền quyết định và đường xử lý ngoại lệ.</td>
+</tr>
+<tr>
+<td>02 · Front App</td>
+<td>P0. Người dân biết hồ sơ ở đâu, ai phụ trách, ai giám sát, cần làm gì và hẹn trả khi nào.</td>
+</tr>
+<tr>
+<td>03 · Audit và báo cáo</td>
+<td>P0. Ghi sự kiện, tra cứu, đối soát và xuất CSV. P1. Báo cáo định kỳ, xuất XLSX và so sánh nhiều đơn vị.</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Ranh giới thử nghiệm.</strong> Dùng nhánh cấp bản sao Giấy khai sinh từ sự kiện sinh đã đăng ký trong <a href="https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-hanh-chinh.html?ma_thu_tuc=2.000635">thủ tục 2.000635 trên Cổng Dịch vụ công quốc gia</a>. Hỗ trợ cá nhân tự nộp hoặc được ủy quyền, nộp trực tuyến, nhận bản giấy tại quầy. Loại trừ đăng ký khai sinh lần đầu, đăng ký lại, cải chính, cấp lại bản chính và chuyển phát. Tên người, đơn vị, mã và giờ trong ví dụ đều giả lập.</p>
+<p><strong>Nguồn quyết định.</strong> Hồ sơ thật lấy mã, phiếu, mốc chính thức và kết quả từ hệ thống giải quyết thủ tục có thẩm quyền. Bản thử mô phỏng định danh, dữ liệu hộ tịch, thu phí, chữ ký, một cửa và thông báo. Mọi phiếu thử có dấu “MÔ PHỎNG”. Không dùng dữ liệu công dân thật. Các vai trò, cách phân công và giới hạn công khai dưới đây là đề xuất sản phẩm cần đơn vị triển khai phê duyệt.</p>
+<h2 id="m0">1. Back Office · Điều hành và xử lý hồ sơ</h2>
+<h3 id="m1">BO-01 · Tài khoản, thẩm quyền và tuyến quản lý</h3>
+<p>Mỗi người dùng một tài khoản định danh riêng. Đăng nhập qua hệ thống định danh công vụ, xác thực bổ sung khi ký, thay đổi thẩm quyền hoặc xuất dữ liệu chi tiết. Tài khoản có thể có nhiều nhiệm vụ. Người dùng chọn vai trò và đơn vị đang tác nghiệp, hệ thống lưu lựa chọn này cùng từng hành động.</p>
+<p><strong>Điều kiện cho phép</strong> gồm tài khoản hoạt động, vai trò đúng, đơn vị và thủ tục trong phạm vi, nhiệm vụ còn hiệu lực, hành động hợp lệ tại trạng thái hiện tại và đúng phiên bản hồ sơ. Máy chủ kiểm tra lại tại thời điểm ghi, kể cả khi màn hình đã mở trước đó. Thiếu một điều kiện thì từ chối, ghi lý do và giữ nguyên hồ sơ.</p>
+<section><table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Việc được làm trong phạm vi</th>
+<th>Giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quản trị tổ chức</td>
+<td>Quản lý tài khoản, vị trí, cây đơn vị, lịch công tác. Soạn cấu hình quy trình và đề xuất phân quyền.</td>
+<td>Không tự duyệt quyền cho mình. Không mặc nhiên xem hồ sơ, ký hoặc sửa nhật ký.</td>
+</tr>
+<tr>
+<td>Người duyệt cấu hình</td>
+<td>Duyệt phiên bản quy trình và phân quyền có căn cứ, ngày hiệu lực và người đề xuất.</td>
+<td>Không đồng thời là người đề xuất cùng thay đổi.</td>
+</tr>
+<tr>
+<td>Cán bộ Một cửa</td>
+<td>Nhận việc trong hàng đợi, xem tài liệu cần thiết, kiểm tra, lập phiếu, tiếp nhận, chuyển hồ sơ, giao kết quả.</td>
+<td>Chỉ phát hành phiếu khi có quyền tương ứng. Không tự sửa nội dung người dân nộp.</td>
+</tr>
+<tr>
+<td>Công chức hộ tịch</td>
+<td>Đối chiếu nguồn, lập bằng chứng, ghi nhận sai lệch, dự thảo, xin xác nhận và trình ký.</td>
+<td>Không tự ký bản mình lập trong cấu hình thí điểm. Không trực tiếp sửa sổ hộ tịch.</td>
+</tr>
+<tr>
+<td>Điều phối viên hoặc quản lý trực tiếp</td>
+<td>Xem tiến độ đội, giao và chuyển việc, xử lý quá hạn. Xem chi tiết khi được cấp quyền riêng.</td>
+<td>Cấp quản lý không mặc nhiên có thẩm quyền phê duyệt.</td>
+</tr>
+<tr>
+<td>Người có thẩm quyền</td>
+<td>Xem hồ sơ trình, ký đúng loại văn bản được giao, trả nội bộ hoặc ra quyết định từ chối theo thẩm quyền.</td>
+<td>Quyền ký kết quả, ký phiếu và quyết định từ chối được cấp riêng.</td>
+</tr>
+<tr>
+<td>Văn thư hoặc cán bộ trả kết quả</td>
+<td>Kiểm tra văn bản đã ký, đăng ký phát hành, bàn giao, xác nhận người nhận và số bản.</td>
+<td>Không chỉnh sửa văn bản đã ký.</td>
+</tr>
+<tr>
+<td>Kiểm soát viên</td>
+<td>Đọc lịch sử và xuất báo cáo trong phạm vi được giao.</td>
+<td>Xem bản gốc và nội dung nhạy cảm cần quyền riêng. Không thay đổi hồ sơ.</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Ba quan hệ cần lưu độc lập</strong></p>
+<section><table>
+<thead>
+<tr>
+<th>Quan hệ</th>
+<th>Ví dụ ở đơn vị thí điểm</th>
+<th>Hệ thống dùng để làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Báo cáo quản lý</td>
+<td>Chuyên viên Bình → Tổ trưởng Dung → Lãnh đạo đơn vị X</td>
+<td>Tổng hợp tồn, cảnh báo, đầu mối giám sát.</td>
+</tr>
+<tr>
+<td>Xử lý hồ sơ</td>
+<td>Một cửa Mai → Hộ tịch Bình → Người ký Hà → Trả kết quả Mai</td>
+<td>Xác định người đang giữ việc, bước kế tiếp và tuyến hiển thị cho An.</td>
+</tr>
+<tr>
+<td>Thẩm quyền</td>
+<td>Hà có phân quyền ký bản sao tại đơn vị X, gắn căn cứ, thời hạn và loại quyết định</td>
+<td>Kiểm tra người ký. Dung quản lý Bình nhưng không phải một cấp ký bắt buộc.</td>
+</tr>
+</tbody>
+</table></section>
+<p>Mỗi quan hệ có ngày bắt đầu, kết thúc, đơn vị, vị trí, người thay thế và phiên bản. Chặn vòng lặp quản lý. Khi thay ca hoặc nghỉ phép, quản lý chuyển việc kèm lý do. Người thay thế chỉ được ký nếu có căn cứ ký còn hiệu lực. Khóa tài khoản sẽ thu hồi phiên, trả việc chưa xong về hàng đợi có người quản lý và giữ tên, vai trò lịch sử. Không có người đủ quyền thì báo điều phối viên, không tự đẩy lên cấp cao hơn để ký.</p>
+<h3 id="m2">BO-02 · Cấu hình quy trình trước khi nhận hồ sơ</h3>
+<p>Trên màn hình “Danh mục thủ tục”, quản trị viên tạo bản nháp từ mã thủ tục, chọn trường hợp tự nộp hoặc nộp thay, biểu mẫu, trường bắt buộc, điều kiện giấy tờ, nguồn đối chiếu, phí và diện miễn, kênh trả, lịch làm việc, tuyến xử lý, thẩm quyền từng hành động và trường được công khai. Mỗi bước phải có hàng đợi, đơn vị chịu trách nhiệm, người giám sát, hành động hợp lệ và trạng thái công khai tương ứng.</p>
+<p>Người duyệt xem chênh lệch, chạy thử hai nhánh, sau đó ấn định ngày áp dụng. Không xuất bản nếu thiếu tuyến ký, mẫu từ chối, điều kiện rẽ nhánh hoặc quy tắc hẹn. Hồ sơ đã nhận giữ phiên bản thủ tục tại thời điểm áp dụng. Chuyển phiên bản giữa chừng cần quyết định có căn cứ, lưu cả hai phiên bản và đánh giá lại các bước chịu ảnh hưởng. Quyền tác nghiệp luôn kiểm tra theo thời điểm thực hiện.</p>
+<p><strong>Thông tin phải có trong hồ sơ</strong></p>
+<section><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Dữ liệu và kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Định danh hồ sơ</td>
+<td>Mã tham chiếu gửi, mã hồ sơ chính thức khi có, mã thủ tục, phiên bản, kênh, đơn vị tiếp nhận và cơ quan giải quyết. Hai mã liên kết với cùng một hồ sơ.</td>
+</tr>
+<tr>
+<td>Người yêu cầu</td>
+<td>Tài khoản, họ tên, thông tin định danh cần thiết, liên hệ, tư cách, phương thức đối chiếu và phạm vi đại diện. Tách khỏi người có thông tin khai sinh.</td>
+</tr>
+<tr>
+<td>Sự kiện khai sinh</td>
+<td>Họ tên, ngày sinh, nơi và thời điểm đăng ký, thông tin tra cứu bổ sung theo mẫu được duyệt. Số sổ, số đăng ký nếu có. Không bắt buộc khai lại dữ liệu đã khai thác hợp lệ.</td>
+</tr>
+<tr>
+<td>Yêu cầu và phí</td>
+<td>Loại bản sao, số lượng nguyên dương, điểm nhận, người nhận, khoản phải thu, căn cứ miễn, giao dịch và biên nhận. Trạng thái phí tách khỏi trạng thái nghiệp vụ.</td>
+</tr>
+<tr>
+<td>Tài liệu</td>
+<td>Tờ khai, chứng cứ về tư cách khi cần, phiên bản tệp, nguồn, tình trạng xác minh, phiếu, bản dự thảo, bản đã ký và biên nhận giao.</td>
+</tr>
+<tr>
+<td>Điều hành</td>
+<td>Bước, người giữ việc, cấp quản lý, vòng bổ sung, hạn ban đầu, hạn hiện hành, lý do thay đổi, lịch sử thông báo và việc tiếp theo.</td>
+</tr>
+</tbody>
+</table></section>
+<h3 id="m3">BO-03 · Hàng đợi và bàn làm việc</h3>
+<p><strong>Hàng đợi.</strong> Các thẻ “Chưa phân công”, “Việc của tôi”, “Chờ người dân”, “Trả nội bộ”, “Chờ ký”, “Sắp đến hạn” và “Quá hạn” lọc theo phạm vi tài khoản. Tìm theo mã hồ sơ, ngày, bước, đơn vị và người phụ trách. Mỗi dòng có mốc nhận việc, thời gian chờ, hạn và hành động tiếp theo. Hai người nhận cùng lúc thì chỉ một người thành công. Người còn lại thấy ai đã nhận và thời điểm.</p>
+<p><strong>Chi tiết hồ sơ.</strong> Thanh đầu luôn hiện mã, trạng thái, phiên bản, chủ việc, quản lý và hạn. Cột trái hiển thị danh mục giấy tờ, phiên bản và số mục chưa xử lý. Vùng giữa mở PDF hoặc ảnh nhiều trang, phóng to, xoay, xem nguyên bản và đối chiếu hai phiên bản. Cột phải hiển thị dữ liệu khai, căn cứ, nhận xét và lịch sử. Thanh hành động chỉ hiện thao tác được phép, giải thích điều kiện chưa đạt. Với tệp chưa xem được, cho thử lại hoặc yêu cầu hỗ trợ, không kết luận hồ sơ sai.</p>
+<section><table>
+<thead>
+<tr>
+<th>Chức năng</th>
+<th>Hành vi bắt buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xem văn bản mềm</td>
+<td>Chọn bản gốc, bản mới, dự thảo hoặc văn bản đã ký. Hiện nguồn, người tải, thời điểm, số trang và trạng thái ký. Tải xuống là quyền riêng, có ghi nhật ký.</td>
+</tr>
+<tr>
+<td>Bằng chứng</td>
+<td>Từ trường dữ liệu nhảy đến đúng tệp, phiên bản, trang và vùng đánh dấu. Với dữ liệu tra cứu, lưu mã phản hồi, nguồn, thời điểm, người đối chiếu và kết luận. Không sao chép toàn bộ dữ liệu nguồn khi chỉ cần tham chiếu.</td>
+</tr>
+<tr>
+<td>Nhận xét</td>
+<td>Mặc định nội bộ. Gắn vào hồ sơ, trường, vùng ảnh hoặc phiên bản dự thảo. Lưu người viết, thời điểm, phản hồi, trạng thái mở hoặc đã xử lý. Chỉnh sửa tạo phiên bản, giữ nội dung cũ theo chính sách lưu trữ.</td>
+</tr>
+<tr>
+<td>Phiếu gửi dân</td>
+<td>Chọn các vấn đề cần người dân giải quyết, soạn nội dung công khai riêng, xem trước bằng quyền người dân, kiểm tra người nhận và phát hành một phiếu. Không chuyển nguyên luồng trao đổi nội bộ sang Front App.</td>
+</tr>
+<tr>
+<td>Đối chiếu</td>
+<td>Đặt hai trang cạnh nhau. Chỉ rõ trường đổi, mục giữ nguyên, kết quả đối chiếu bị ảnh hưởng. Đóng từng vấn đề với căn cứ. Chặn trình ký khi còn vấn đề bắt buộc chưa xử lý.</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Ví dụ bằng chứng EV-01.</strong> Trường tư cách đại diện gắn tệp UQ-01, phiên bản 1, trang 1, vùng cuối trang. Bình ghi nội bộ “Đối chiếu lại tên người được ủy quyền khi có ảnh đủ trang”. Phiếu gửi An chỉ yêu cầu chụp lại trang thiếu chữ ký. Khi có phiên bản 2, công chức mở cả hai bản, xác minh nội dung và ghi kết luận. Phiên bản 1 và nhận xét cũ vẫn tra cứu được.</p>
+<h3 id="m4">BO-04 · Vòng đời một hồ sơ</h3>
+<p>Mỗi dòng dưới đây là một trạng thái hoặc chuyển tiếp có thể kiểm thử. Mã bước dùng chung giữa hai giao diện. Khi một công việc kết thúc, hệ thống đóng nhiệm vụ cũ, tạo nhiệm vụ tiếp theo và ghi sự kiện trong cùng giao dịch. Trong thời gian đợi người dân, cơ quan vẫn có người theo dõi.</p>
+<section><table>
+<thead>
+<tr>
+<th>Mã và người chịu trách nhiệm</th>
+<th>Điều kiện và thao tác</th>
+<th>Kết quả, bước tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0 · Người nộp</td>
+<td>Chọn đúng thủ tục, xác nhận bản khai, tư cách, số bản và cách nhận. Kiểm tra nghĩa vụ phí theo cấu hình.</td>
+<td>Gửi một lần có mã tham chiếu → B1. Không coi gửi thành công là tiếp nhận.</td>
+</tr>
+<tr>
+<td>B1 · Một cửa</td>
+<td>Kiểm tra tư cách, thẩm quyền, dữ liệu có thể tái sử dụng, chất lượng tệp và tình trạng phí.</td>
+<td>Hợp lệ → ghi tiếp nhận, phiếu và hẹn theo quy tắc, chuyển B2. Thiếu → BS. Sai đơn vị → điều phối đúng nơi nếu được phép hoặc xử lý từ chối theo thẩm quyền.</td>
+</tr>
+<tr>
+<td>B2 · Hộ tịch</td>
+<td>Tra cứu sự kiện sinh, đối chiếu người yêu cầu và nội dung sổ. Lưu căn cứ, số bản và dự thảo.</td>
+<td>Khớp → B3. Chưa rõ → XM. Cần người dân bổ sung → BS nếu được phép. Đủ căn cứ từ chối → trình quyết định TC2.</td>
+</tr>
+<tr>
+<td>XM · Hộ tịch</td>
+<td>Phân biệt không tìm thấy, nhiều kết quả, sai khác và lỗi hệ thống. Lập nhiệm vụ xác minh, ghi nguồn cần kiểm tra và hạn rà lại.</td>
+<td>Có kết luận → B2. Không tự động từ chối vì dịch vụ tra cứu lỗi.</td>
+</tr>
+<tr>
+<td>B3 · Hộ tịch theo dõi</td>
+<td>Gửi nội dung biểu mẫu điện tử cho người yêu cầu kiểm tra qua kênh được duyệt. Lưu bản đã gửi và mốc phản hồi.</td>
+<td>Đồng ý → B4. Báo sai → B2. Hết thời gian phản hồi → xử lý theo quy tắc tại BO-06.</td>
+</tr>
+<tr>
+<td>B4 · Người ký</td>
+<td>Xem hồ sơ trình, căn cứ, bản đã đối chiếu, phản hồi và số bản. Kiểm tra quyền ký và phiên bản ngay trước ký.</td>
+<td>Ký thành công → B5. Trả nội bộ → NB. Nếu đủ căn cứ và đúng quyền → TC2. Ký lỗi vẫn ở B4.</td>
+</tr>
+<tr>
+<td>B5 · Phát hành</td>
+<td>Xác minh chữ ký, số văn bản, phiên bản đã ký và số lượng. Ghi nhận bàn giao cho quầy.</td>
+<td>Quầy xác nhận có thể giao → B6. Chưa có xác nhận thì chưa thông báo mời nhận.</td>
+</tr>
+<tr>
+<td>B6 · Trả kết quả</td>
+<td>Kiểm tra đúng người hoặc đại diện, điều kiện phí, số bản thực giao và biên nhận.</td>
+<td>Đã giao đủ → B7. Chưa đến nhận hoặc chưa đủ điều kiện → giữ B6 và ghi lý do.</td>
+</tr>
+<tr>
+<td>B7 · Hoàn thành</td>
+<td>Lưu thời điểm, người giao, tham chiếu xác nhận nhận và số bản.</td>
+<td>Khóa phiên bản kết quả. Vấn đề sau giao được ghi thành yêu cầu liên kết, không sửa đè.</td>
+</tr>
+</tbody>
+</table></section>
+<details><summary>Luồng tiếp nhận từ hồ sơ dự án · Mở sơ đồ</summary><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjEyMjIiIHZpZXdCb3g9IjAgMCAxMjYwIDEyMjIiIGZvbnQtZmFtaWx5PSJBcmlhbCI+PHRpdGxlPlThu6sgYuG6o24ga2hhaSDEkeG6v24gdGnhur9wIG5o4bqtbjwvdGl0bGU+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iMTIyMiIgcng9IjAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI2MCIgaGVpZ2h0PSIxNDYiIHJ4PSIwIiBmaWxsPSIjMTAyQjQ4IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNDIiIHk9IjM2LjQ0IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM3N0UxQ0QiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiPlZOT25lR292IEFJICAgICAvICAgICBI4buYIFThu4pDSCAgICAgIOKAoiAgICAgIDIuMDAwNjM1PC90ZXh0Pjx0ZXh0IHg9IjQyIiB5PSI4OC4yNCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjcwMCI+VOG7qyBi4bqjbiBraGFpIMSR4bq/biB0aeG6v3Agbmjhuq1uPC90ZXh0Pjx0ZXh0IHg9IjQyIiB5PSIxMjQuNDYwMDAwMDAwMDAwMDEiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iI0RBRTZGMCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCI+Q2jhu4sgQW4gbuG7mXAgdGhheSBt4bq5LiBI4buHIHRo4buRbmcgY2jhu4kgaGnhu4duIG5o4buvbmcgZ2nhuqV5IHThu50gY+G6p24gY2hvIHRyxrDhu51uZyBo4bujcCBuw6B5LjwvdGV4dD48dGV4dCB4PSIxMTU2IiB5PSI4MC44OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtd2VpZ2h0PSI3MDAiPjAxIC8gMDM8L3RleHQ+PHJlY3QgeD0iMzAiIHk9IjE2NiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI5OTAiIHJ4PSIwIiBmaWxsPSIjRjZGOUZEIiBzdHJva2U9IiNEQ0U2RUYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHJlY3QgeD0iMzAiIHk9IjE2NiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1IiByeD0iMCIgZmlsbD0iIzIzNUZBOCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjIzMCIgeT0iMjAwLjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjM1RkE4IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIj5OZ8aw4budaSBu4buZcDwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjIyNS40NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQwMCI+VMOgaSBraG/huqNuIGThu4tjaCB24bulIGPDtG5nPC90ZXh0PjxyZWN0IHg9IjQzMCIgeT0iMTY2IiB3aWR0aD0iNDAwIiBoZWlnaHQ9Ijk5MCIgcng9IjAiIGZpbGw9IiNGMEY4RjYiIHN0cm9rZT0iI0RDRTZFRiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cmVjdCB4PSI0MzAiIHk9IjE2NiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1IiByeD0iMCIgZmlsbD0iIzAwNzg2OSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjYzMCIgeT0iMjAwLjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA3ODY5IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIj5WTk9uZUdvdiBBSTwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjIyNS40NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQwMCI+SOG7lyB0cuG7oyBraGFpIHbDoCDEkeG7k25nIGLhu5kgaOG7kyBzxqE8L3RleHQ+PHJlY3QgeD0iODMwIiB5PSIxNjYiIHdpZHRoPSI0MDAiIGhlaWdodD0iOTkwIiByeD0iMCIgZmlsbD0iI0Y2RjlGRCIgc3Ryb2tlPSIjRENFNkVGIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjgzMCIgeT0iMTY2IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUiIHJ4PSIwIiBmaWxsPSIjNTc0Njk2IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMTAzMCIgeT0iMjAwLjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNTc0Njk2IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIj5C4buZIHBo4bqtbiBN4buZdCBj4butYTwvdGV4dD48dGV4dCB4PSIxMDMwIiB5PSIyMjUuNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0MDAiPktp4buDbSB0cmEgdsOgIHRp4bq/cCBuaOG6rW48L3RleHQ+PHRleHQgeD0iNjMwIiB5PSIxMTk1Ljc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5Nw6MgZ+G7rWkgZ2nDunAgdHJhIGPhu6l1IGzhuqduIG7hu5lwLiBHaeG6pXkgdGnhur9wIG5o4bqtbiB2w6AgaOG6uW4gdHLhuqMgZG8gY8ahIHF1YW4gdGnhur9wIG5o4bqtbiBwaMOhdCBow6BuaC48L3RleHQ+PHJlY3QgeD0iODMiIHk9IjI2NyIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRTRGMEZGIiBzdHJva2U9IiMyMzVGQTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSIzMDQuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMzVGQTgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPkNo4buNbiBu4buZcCB0aGF5IG3hurk8L3RleHQ+PHRleHQgeD0iMjMwIiB5PSIzMzEuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPsSQxINuZyBuaOG6rXAgdsOgIGNo4buNbiB0aOG7pyB04bulYzwvdGV4dD48cmVjdCB4PSI0ODMiIHk9IjI2NyIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNjMwIiB5PSIzMDQuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPkhp4buHbiBt4bulYyDhu6d5IHF1eeG7gW48L3RleHQ+PHRleHQgeD0iNjMwIiB5PSIzMzEuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPkTDuW5nIGzhuqFpIGThu68gbGnhu4d1IMSRw6MgeMOhYyB0aOG7sWM8L3RleHQ+PHJlY3QgeD0iODgzIiB5PSIyNjciIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0VFRUFGRSIgc3Ryb2tlPSIjNTc0Njk2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjEwMzAiIHk9IjMwNC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzU3NDY5NiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+VGhp4bq/dCBs4bqtcCBiaeG7g3UgbeG6q3U8L3RleHQ+PHRleHQgeD0iMTAzMCIgeT0iMzMxLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5EdXnhu4d0IMSRaeG7gXUga2nhu4duIGhp4buDbiB0aOG7izwvdGV4dD48cmVjdCB4PSI4MyIgeT0iNDIzIiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzIzNUZBOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIyMzAiIHk9IjQ2MC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEwMkI0OCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+VOG6o2kg4bqjbmgg4buneSBxdXnhu4FuPC90ZXh0Pjx0ZXh0IHg9IjIzMCIgeT0iNDg3Ljc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5I4buPaSBi4bqxbmcgZ2nhu41uZyBuw7NpIG7hur91IGPhuqduPC90ZXh0PjxyZWN0IHg9IjQ4MyIgeT0iNDIzIiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzAwNzg2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI2MzAiIHk9IjQ2MC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEwMkI0OCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+xJDhu41jIOG6o25oIGLhurFuZyBPQ1I8L3RleHQ+PHRleHQgeD0iNjMwIiB5PSI0ODcuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPkfhu6NpIMO9IGThu68gbGnhu4d1IHbDoCBiw6FvIGNo4buXIG3hu508L3RleHQ+PHJlY3QgeD0iODMiIHk9IjU3OSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMyMzVGQTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSI2MTYuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPljDoWMgbmjhuq1uIGfhu61pPC90ZXh0Pjx0ZXh0IHg9IjIzMCIgeT0iNjQzLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5LaeG7g20gdHJhIHbDoCBz4butYSBi4bqjbiBuaMOhcDwvdGV4dD48cmVjdCB4PSI0ODMiIHk9IjU3OSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNjMwIiB5PSI2MTYuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPlThuqFvIG3DoyBn4butaTwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjY0My43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+TMawdSBwaGnDqm4gYuG6o24gxJHhuqd1IHRpw6puPC90ZXh0PjxyZWN0IHg9Ijg4MyIgeT0iNTc5IiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzU3NDY5NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIxMDMwIiB5PSI2MTYuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPktp4buDbSB0cmEgaOG7kyBzxqE8L3RleHQ+PHRleHQgeD0iMTAzMCIgeT0iNjQzLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5UaMOgbmggcGjhuqduIHbDoCB0aOG6qW0gcXV54buBbjwvdGV4dD48cG9seWdvbiBwb2ludHM9Ijg4NCw3NzkuMCAxMDMwLjAsNzE5IDExNzYsNzc5LjAgMTAzMC4wLDgzOSIgZmlsbD0iI0ZGRjBENyIgc3Ryb2tlPSIjQUU1NzA4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjEwMzAiIHk9Ijc4NS40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0FFNTcwOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+SMaw4bubbmcgeOG7rSBsw70/PC90ZXh0PjxyZWN0IHg9IjQ4MyIgeT0iNzM1IiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkYwRDciIHN0cm9rZT0iI0FFNTcwOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI2MzAiIHk9Ijc3Mi40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0FFNTcwOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+R+G7rWkgcGhp4bq/dSBi4buVIHN1bmc8L3RleHQ+PHRleHQgeD0iNjMwIiB5PSI3OTkuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPkfhuq9uIHnDqnUgY+G6p3UgdsOgbyDEkcO6bmcgdOG7h3A8L3RleHQ+PHJlY3QgeD0iODMiIHk9IjczNSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGMEQ3IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSI3NzIuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNBRTU3MDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPk3hu58gbeG7pWMgY+G6p24gc+G7rWE8L3RleHQ+PHRleHQgeD0iMjMwIiB5PSI3OTkuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPlRp4bq/cCB04bulYyDhu58gc8ahIMSR4buTIDAyPC90ZXh0PjxyZWN0IHg9Ijg4MyIgeT0iODkxIiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNEQUY2RUUiIHN0cm9rZT0iIzAwNzg2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIxMDMwIiB5PSI5MjguNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDc4NjkiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPlRp4bq/cCBuaOG6rW4gdsOgIGjhurluIHRy4bqjPC90ZXh0Pjx0ZXh0IHg9IjEwMzAiIHk9Ijk1NS43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+Q2h1eeG7g24gdGjhuqltIMSR4buLbmgg4oCiIFPGoSDEkeG7kyAwMzwvdGV4dD48cmVjdCB4PSI0ODMiIHk9Ijg5MSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNjMwIiB5PSI5MjguNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPkPhuq1wIG5o4bqtdCBs4buLY2ggaOG6uW48L3RleHQ+PHRleHQgeD0iNjMwIiB5PSI5NTUuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPkLDoW8gbmdoxKlhIHbhu6UgcGjDrSBu4bq/dSBjw7M8L3RleHQ+PHJlY3QgeD0iODMiIHk9Ijg5MSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjREFGNkVFIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSI5MjguNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDc4NjkiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPlRoZW8gZMO1aSB0aeG6v24gxJHhu5k8L3RleHQ+PHRleHQgeD0iMjMwIiB5PSI5NTUuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPlRoYW5oIHRvw6FuIG7hur91IMOhcCBk4bulbmc8L3RleHQ+PHJlY3QgeD0iODgzIiB5PSIxMDQ3IiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkU3RUEiIHN0cm9rZT0iI0I1Mzg0RiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIxMDMwIiB5PSIxMDg0LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQjUzODRGIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5U4burIGNo4buRaSB0aeG6v3Agbmjhuq1uPC90ZXh0Pjx0ZXh0IHg9IjEwMzAiIHk9IjExMTEuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPkzhuq1wIHBoaeG6v3UgbsOqdSByw7UgbMO9IGRvPC90ZXh0PjxyZWN0IHg9IjQ4MyIgeT0iMTA0NyIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNjMwIiB5PSIxMDg0LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyQjQ4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5H4butaSB0aMO0bmcgYsOhbzwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjExMTEuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPkLDoW8gY8OzIHBoaeG6v3UgbeG7m2k8L3RleHQ+PHJlY3QgeD0iODMiIHk9IjEwNDciIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRTdFQSIgc3Ryb2tlPSIjQjUzODRGIiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjIzMCIgeT0iMTA4NC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0I1Mzg0RiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+WGVtIGzDvSBkbyB04burIGNo4buRaTwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjExMTEuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPsSQxINuZyBuaOG6rXAgxJHhu4MgeGVtIGjGsOG7m25nIGThuqtuPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjM3NywzMTEgNDgzLDMxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzQ4NjI3QyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNDgzLDMxMSA0NzEuMCwzMTcuMCA0NzEuMCwzMDUuMCIgZmlsbD0iIzQ4NjI3QyIvPjxwb2x5bGluZSBwb2ludHM9Ijg4MywzMTEgNzc3LDMxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzU3NDY5NiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNzc3LDMxMSA3ODkuMCwzMDUuMCA3ODkuMCwzMTcuMCIgZmlsbD0iIzU3NDY5NiIvPjxwb2x5bGluZSBwb2ludHM9IjYzMCwzNTUgNjMwLDM4OSAyMzAsMzg5IDIzMCw0MjMiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiM0ODYyN0MiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjIzMCw0MjMgMjI0LjAsNDExLjAgMjM2LjAsNDExLjAiIGZpbGw9IiM0ODYyN0MiLz48cG9seWxpbmUgcG9pbnRzPSIzNzcsNDY3IDQ4Myw0NjciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiM0ODYyN0MiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjQ4Myw0NjcgNDcxLjAsNDczLjAgNDcxLjAsNDYxLjAiIGZpbGw9IiM0ODYyN0MiLz48cG9seWxpbmUgcG9pbnRzPSI2MzAsNTExIDYzMCw1NDUgMjMwLDU0NSAyMzAsNTc5IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlPSIjNDg2MjdDIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIyMzAsNTc5IDIyNC4wLDU2Ny4wIDIzNi4wLDU2Ny4wIiBmaWxsPSIjNDg2MjdDIi8+PHBvbHlsaW5lIHBvaW50cz0iMzc3LDYyMyA0ODMsNjIzIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlPSIjNDg2MjdDIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI0ODMsNjIzIDQ3MS4wLDYyOS4wIDQ3MS4wLDYxNy4wIiBmaWxsPSIjNDg2MjdDIi8+PHBvbHlsaW5lIHBvaW50cz0iNzc3LDYyMyA4ODMsNjIzIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlPSIjNDg2MjdDIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI4ODMsNjIzIDg3MS4wLDYyOS4wIDg3MS4wLDYxNy4wIiBmaWxsPSIjNDg2MjdDIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAzMCw2NjcgMTAzMCw3MTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiM0ODYyN0MiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEwMzAsNzE5IDEwMjQuMCw3MDcuMCAxMDM2LjAsNzA3LjAiIGZpbGw9IiM0ODYyN0MiLz48cG9seWxpbmUgcG9pbnRzPSI4ODQsNzc5IDc3Nyw3NzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9Ijc3Nyw3NzkgNzg5LjAsNzczLjAgNzg5LjAsNzg1LjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSI0ODMsNzc5IDM3Nyw3NzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjM3Nyw3NzkgMzg5LjAsNzczLjAgMzg5LjAsNzg1LjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSIxMDMwLDgzOSAxMDMwLDg5MSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzAwNzg2OSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMTAzMCw4OTEgMTAyNC4wLDg3OS4wIDEwMzYuMCw4NzkuMCIgZmlsbD0iIzAwNzg2OSIvPjxwb2x5bGluZSBwb2ludHM9Ijg4Myw5MzUgNzc3LDkzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzAwNzg2OSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNzc3LDkzNSA3ODkuMCw5MjkuMCA3ODkuMCw5NDEuMCIgZmlsbD0iIzAwNzg2OSIvPjxwb2x5bGluZSBwb2ludHM9IjQ4Myw5MzUgMzc3LDkzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzAwNzg2OSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMzc3LDkzNSAzODkuMCw5MjkuMCAzODkuMCw5NDEuMCIgZmlsbD0iIzAwNzg2OSIvPjxwb2x5bGluZSBwb2ludHM9IjExNzYsNzc5IDEyMDcsNzc5IDEyMDcsMTA5MSAxMTc3LDEwOTEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNCNTM4NEYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjExNzcsMTA5MSAxMTg5LjAsMTA4NS4wIDExODkuMCwxMDk3LjAiIGZpbGw9IiNCNTM4NEYiLz48cG9seWxpbmUgcG9pbnRzPSI4ODMsMTA5MSA3NzcsMTA5MSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iI0I1Mzg0RiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNzc3LDEwOTEgNzg5LjAsMTA4NS4wIDc4OS4wLDEwOTcuMCIgZmlsbD0iI0I1Mzg0RiIvPjxwb2x5bGluZSBwb2ludHM9IjQ4MywxMDkxIDM3NywxMDkxIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlPSIjQjUzODRGIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIzNzcsMTA5MSAzODkuMCwxMDg1LjAgMzg5LjAsMTA5Ny4wIiBmaWxsPSIjQjUzODRGIi8+PHRleHQgeD0iODMwIiB5PSI3NjAuMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0FFNTcwOCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCI+VGhp4bq/dTwvdGV4dD48dGV4dCB4PSI5NDgiIHk9Ijg2MC4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA3ODY5IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIj5I4bujcCBs4buHPC90ZXh0Pjx0ZXh0IHg9IjEwODAiIHk9IjEwMTcuMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0I1Mzg0RiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCI+U2FpIHRo4bqpbSBxdXnhu4FuPC90ZXh0Pjwvc3ZnPg==" alt="Luồng tiếp nhận từ hồ sơ dự án"></details>
+<h3 id="m5">BO-05 · Trả nội bộ, bổ sung và từ chối</h3>
+<section><table>
+<thead>
+<tr>
+<th>Hành động</th>
+<th>Điều kiện và dữ liệu bắt buộc</th>
+<th>Tác động lên hồ sơ và người dân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NB · Trả nội bộ (Send back)</td>
+<td>Người duyệt chọn bước đã qua được phép nhận lại, đơn vị hoặc người nhận, phiên bản, lý do, việc cần sửa và hạn nội bộ.</td>
+<td>B4 → NB → B2. Mở nhiệm vụ cho chuyên viên, giữ lịch hẹn. Không tạo phiếu bổ sung cho dân. Trình lại phải liên kết lần trả trước.</td>
+</tr>
+<tr>
+<td>BS · Yêu cầu bổ sung</td>
+<td>Người có quyền phát hành phiếu tại B1 hoặc B2. Mỗi mục gồm vị trí, lỗi, cách sửa, điều kiện hoàn thành và hạn theo phiếu.</td>
+<td>Lưu bước quay lại, phiên bản và vòng yêu cầu. Khi người dân gửi lại, giữ mã, về đúng B1 hoặc B2 và giao lại người xử lý hoặc hàng đợi thay thế.</td>
+</tr>
+<tr>
+<td>TC1 · Từ chối tiếp nhận (Reject)</td>
+<td>Trước khi tiếp nhận, người có thẩm quyền xác nhận căn cứ, lý do cụ thể, hướng dẫn và phiếu hợp lệ.</td>
+<td>Kết thúc ở “Từ chối tiếp nhận” sau khi phát hành. Không tạo mốc đã tiếp nhận.</td>
+</tr>
+<tr>
+<td>TC2 · Từ chối giải quyết (Reject)</td>
+<td>Sau tiếp nhận, chuyên viên đề xuất, người có quyền quyết định xem căn cứ và ký văn bản từ chối khi áp dụng.</td>
+<td>Chỉ kết thúc sau khi phát hành. Người dân nhận lý do công khai, văn bản và hướng dẫn tiếp theo. Đề xuất bị trả lại vẫn là xử lý nội bộ.</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Điều kiện bảo toàn quyết định.</strong> NB không làm tăng số vòng BS. BS không dùng để yêu cầu người dân giải trình lỗi nhập liệu của cơ quan. Nếu thay đổi nội dung biểu mẫu mà An từng kiểm tra, đánh dấu xác nhận cũ đã hết giá trị và quay B3. Nếu chỉ sửa số lượng bản in trong phiếu trình nội bộ, giữ nguyên biểu mẫu đã xác nhận và quay B4. Dự thảo đã thay đổi không được ký bằng phiên mở từ bản cũ. Hồ sơ từ chối không có nút sửa trực tiếp, nếu nộp mới thì cấp mã mới và liên kết hồ sơ cũ khi được phép.</p>
+<details><summary>Luồng bổ sung và so sánh tài liệu · Mở sơ đồ</summary><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjEwNjYiIHZpZXdCb3g9IjAgMCAxMjYwIDEwNjYiIGZvbnQtZmFtaWx5PSJBcmlhbCI+PHRpdGxlPlPhu61hIMSRw7puZyB04buHcCwgZ2nhu68gbmd1ecOqbiBi4bqjbiBraGFpPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI2MCIgaGVpZ2h0PSIxMDY2IiByeD0iMCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjE0NiIgcng9IjAiIGZpbGw9IiMxMDJCNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI0MiIgeT0iMzYuNDQiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzc3RTFDRCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCI+Vk5PbmVHb3YgQUkgICAgIC8gICAgIEjhu5ggVOG7ikNIICAgICAg4oCiICAgICAgMi4wMDA2MzU8L3RleHQ+PHRleHQgeD0iNDIiIHk9Ijg4LjI0IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iNzAwIj5T4butYSDEkcO6bmcgdOG7h3AsIGdp4buvIG5ndXnDqm4gYuG6o24ga2hhaTwvdGV4dD48dGV4dCB4PSI0MiIgeT0iMTI0LjQ2MDAwMDAwMDAwMDAxIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiNEQUU2RjAiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiPuG6om5oIGLhu4sgY+G6r3QgbeG6pXQgcGjhuqduIGNo4buvIGvDvS4gQ8O0bmcgY2jhu6ljIMSRw6FuaCBk4bqldSB24buLIHRyw60gbOG7l2kgxJHhu4MgY2jhu4sgQW4gYmnhur90IGPhuqduIGNo4bulcCBs4bqhaSBwaOG6p24gbsOgby48L3RleHQ+PHRleHQgeD0iMTE1NiIgeT0iODAuODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNzAwIj4wMiAvIDAzPC90ZXh0PjxyZWN0IHg9IjMwIiB5PSIxNjYiIHdpZHRoPSI0MDAiIGhlaWdodD0iODM0IiByeD0iMCIgZmlsbD0iI0Y2RjlGRCIgc3Ryb2tlPSIjRENFNkVGIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjMwIiB5PSIxNjYiIHdpZHRoPSI0MDAiIGhlaWdodD0iNSIgcng9IjAiIGZpbGw9IiMyMzVGQTgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIyMzAiIHk9IjIwMC40OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIzNUZBOCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCI+TmfGsOG7nWkgbuG7mXA8L3RleHQ+PHRleHQgeD0iMjMwIiB5PSIyMjUuNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0MDAiPlTDoGkga2hv4bqjbiBk4buLY2ggduG7pSBjw7RuZzwvdGV4dD48cmVjdCB4PSI0MzAiIHk9IjE2NiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4MzQiIHJ4PSIwIiBmaWxsPSIjRjBGOEY2IiBzdHJva2U9IiNEQ0U2RUYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHJlY3QgeD0iNDMwIiB5PSIxNjYiIHdpZHRoPSI0MDAiIGhlaWdodD0iNSIgcng9IjAiIGZpbGw9IiMwMDc4NjkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI2MzAiIHk9IjIwMC40OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzAwNzg2OSIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCI+Vk5PbmVHb3YgQUk8L3RleHQ+PHRleHQgeD0iNjMwIiB5PSIyMjUuNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0MDAiPkxpw6puIGvhur90IHBoaeG6v3UgdsOgIHBoacOqbiBi4bqjbjwvdGV4dD48cmVjdCB4PSI4MzAiIHk9IjE2NiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4MzQiIHJ4PSIwIiBmaWxsPSIjRjZGOUZEIiBzdHJva2U9IiNEQ0U2RUYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHJlY3QgeD0iODMwIiB5PSIxNjYiIHdpZHRoPSI0MDAiIGhlaWdodD0iNSIgcng9IjAiIGZpbGw9IiM1NzQ2OTYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIxMDMwIiB5PSIyMDAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM1NzQ2OTYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPkPDtG5nIGNo4bupYyBwaOG7pSB0csOhY2g8L3RleHQ+PHRleHQgeD0iMTAzMCIgeT0iMjI1LjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIj5N4buZdCBj4butYSBob+G6t2MgY2h1ecOqbiB2acOqbiBo4buZIHThu4tjaDwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjEwMzkuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPlnDqnUgY+G6p3UgYuG7lSBzdW5nIHBow6F0IHNpbmgg4bufIGLGsOG7m2MgbsOgbyB0aMOsIGjhu5Mgc8ahIHF1YXkgbOG6oWkgxJHDum5nIGLGsOG7m2MgxJHDsy4gTeG7jWkgbOG6p24gc+G7rWEgxJHhu4F1IGPDsyBs4buLY2ggc+G7rS48L3RleHQ+PHJlY3QgeD0iODgzIiB5PSIyNjciIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRjBENyIgc3Ryb2tlPSIjQUU1NzA4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjEwMzAiIHk9IjMwNC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0FFNTcwOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+TOG6rXAgcGhp4bq/dSBi4buVIHN1bmc8L3RleHQ+PHRleHQgeD0iMTAzMCIgeT0iMzMxLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5HaGkgcsO1IGzhu5dpIHbDoCBjw6FjaCBz4butYTwvdGV4dD48cmVjdCB4PSI0ODMiIHk9IjI2NyIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNjMwIiB5PSIzMDQuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPkfhuq9uIHBoaeG6v3UgdsOgbyB0cmFuZyAxPC90ZXh0Pjx0ZXh0IHg9IjYzMCIgeT0iMzMxLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5FbWFpbCBjaOG7iSBiw6FvIGPDsyBj4bqtcCBuaOG6rXQ8L3RleHQ+PHJlY3QgeD0iODMiIHk9IjI2NyIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMyMzVGQTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSIzMDQuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPk3hu58g4bqjbmggxJHGsOG7o2MgxJHDoW5oIGThuqV1PC90ZXh0Pjx0ZXh0IHg9IjIzMCIgeT0iMzMxLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj7EkMSDbmcgbmjhuq1wIMSR4buDIHhlbSB5w6p1IGPhuqd1PC90ZXh0PjxyZWN0IHg9IjgzIiB5PSI0MjMiIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0U0RjBGRiIgc3Ryb2tlPSIjMjM1RkE4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjIzMCIgeT0iNDYwLjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjM1RkE4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5UaGF5IOG6o25oIHbDoCBn4butaSBs4bqhaTwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjQ4Ny43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+Q2jhu6VwIMSR4bunIGLhu5FuIGfDs2MgdHJhbmcgZ2nhuqV5PC90ZXh0PjxyZWN0IHg9IjQ4MyIgeT0iNDIzIiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzAwNzg2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI2MzAiIHk9IjQ2MC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEwMkI0OCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+TMawdSBwaGnDqm4gYuG6o24gbeG7m2k8L3RleHQ+PHRleHQgeD0iNjMwIiB5PSI0ODcuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPktp4buDbSB0cmEgdHLGsOG7nW5nIGxpw6puIHF1YW48L3RleHQ+PHJlY3QgeD0iODgzIiB5PSI0MjMiIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjNTc0Njk2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjEwMzAiIHk9IjQ2MC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEwMkI0OCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+U28gc8OhbmggaGFpIOG6o25oPC90ZXh0Pjx0ZXh0IHg9IjEwMzAiIHk9IjQ4Ny43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+S2nhu4NtIHRyYSBwaOG6p24gY2jhu68ga8O9PC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iODg0LDYyMy4wIDEwMzAuMCw1NjMgMTE3Niw2MjMuMCAxMDMwLjAsNjgzIiBmaWxsPSIjRkZGMEQ3IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMTAzMCIgeT0iNjI5LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQUU1NzA4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj7EkMOjIMSR4bunIGNoxrBhPzwvdGV4dD48cmVjdCB4PSI0ODMiIHk9IjU3OSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjREFGNkVFIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNjMwIiB5PSI2MTYuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDc4NjkiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPsSQw7NuZyBt4bulYyDEkcOjIHjDoWMgbmjhuq1uPC90ZXh0Pjx0ZXh0IHg9IjYzMCIgeT0iNjQzLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5W4buBIHPGoSDEkeG7kyAwMSBob+G6t2MgMDM8L3RleHQ+PHJlY3QgeD0iODMiIHk9IjU3OSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjREFGNkVFIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSI2MTYuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDc4NjkiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPlRoZW8gZMO1aSBo4buTIHPGoTwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjY0My43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+S2jDtG5nIGPhuqduIGtoYWkgbOG6oWk8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSI4ODQsNzc5LjAgMTAzMC4wLDcxOSAxMTc2LDc3OS4wIDEwMzAuMCw4MzkiIGZpbGw9IiNGRkYwRDciIHN0cm9rZT0iI0FFNTcwOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIxMDMwIiB5PSI3NzIuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNBRTU3MDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPsSQxrDhu6NjIHBow6lwPC90ZXh0Pjx0ZXh0IHg9IjEwMzAiIHk9Ijc5OS43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0FFNTcwOCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+YuG7lSBzdW5nIHRp4bq/cD88L3RleHQ+PHJlY3QgeD0iNDgzIiB5PSI3MzUiIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRjBENyIgc3Ryb2tlPSIjQUU1NzA4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjYzMCIgeT0iNzcyLjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQUU1NzA4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5N4bufIHnDqnUgY+G6p3UgdGnhur9wIHRoZW88L3RleHQ+PHRleHQgeD0iNjMwIiB5PSI3OTkuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPlNhdSBraGkgY8O0bmcgY2jhu6ljIGR1eeG7h3Q8L3RleHQ+PHJlY3QgeD0iODMiIHk9IjczNSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZGMEQ3IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSI3NzIuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNBRTU3MDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPlhlbSBt4bulYyBjw7JuIHRoaeG6v3U8L3RleHQ+PHRleHQgeD0iMjMwIiB5PSI3OTkuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPlRy4bufIGzhuqFpIGLGsOG7m2MgdGhheSDhuqNuaDwvdGV4dD48cmVjdCB4PSI4ODMiIHk9Ijg5MSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRkZFN0VBIiBzdHJva2U9IiNCNTM4NEYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMTAzMCIgeT0iOTI4LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQjUzODRGIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5Y4butIGzDvSB0aGVvIHF1eSDEkeG7i25oPC90ZXh0Pjx0ZXh0IHg9IjEwMzAiIHk9Ijk1NS43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+WMOhYyBuaOG6rW4gY8SDbiBj4bupIHbDoCBsw70gZG88L3RleHQ+PHJlY3QgeD0iNDgzIiB5PSI4OTEiIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMDA3ODY5IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjYzMCIgeT0iOTI4LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyQjQ4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5HaGkgbmjhuq1uIGjGsOG7m25nIHjhu60gbMO9PC90ZXh0Pjx0ZXh0IHg9IjYzMCIgeT0iOTU1Ljc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj7EkOG7k25nIGLhu5kgdGjDtG5nIGLDoW8gY2jDrW5oIHRo4bupYzwvdGV4dD48cmVjdCB4PSI4MyIgeT0iODkxIiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkU3RUEiIHN0cm9rZT0iI0I1Mzg0RiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIyMzAiIHk9IjkyOC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0I1Mzg0RiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+WGVtIHRow7RuZyBiw6FvPC90ZXh0Pjx0ZXh0IHg9IjIzMCIgeT0iOTU1Ljc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5LaeG7g20gdHJhIGjGsOG7m25nIGThuqtuIHRp4bq/cCB0aGVvPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9Ijg4MywzMTEgNzc3LDMxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iI0FFNTcwOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNzc3LDMxMSA3ODkuMCwzMDUuMCA3ODkuMCwzMTcuMCIgZmlsbD0iI0FFNTcwOCIvPjxwb2x5bGluZSBwb2ludHM9IjQ4MywzMTEgMzc3LDMxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzQ4NjI3QyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMzc3LDMxMSAzODkuMCwzMDUuMCAzODkuMCwzMTcuMCIgZmlsbD0iIzQ4NjI3QyIvPjxwb2x5bGluZSBwb2ludHM9IjIzMCwzNTUgMjMwLDQyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzQ4NjI3QyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMjMwLDQyMyAyMjQuMCw0MTEuMCAyMzYuMCw0MTEuMCIgZmlsbD0iIzQ4NjI3QyIvPjxwb2x5bGluZSBwb2ludHM9IjM3Nyw0NjcgNDgzLDQ2NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzQ4NjI3QyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNDgzLDQ2NyA0NzEuMCw0NzMuMCA0NzEuMCw0NjEuMCIgZmlsbD0iIzQ4NjI3QyIvPjxwb2x5bGluZSBwb2ludHM9Ijc3Nyw0NjcgODgzLDQ2NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iIzQ4NjI3QyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iODgzLDQ2NyA4NzEuMCw0NzMuMCA4NzEuMCw0NjEuMCIgZmlsbD0iIzQ4NjI3QyIvPjxwb2x5bGluZSBwb2ludHM9IjEwMzAsNTExIDEwMzAsNTYzIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlPSIjNDg2MjdDIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIxMDMwLDU2MyAxMDI0LjAsNTUxLjAgMTAzNi4wLDU1MS4wIiBmaWxsPSIjNDg2MjdDIi8+PHBvbHlsaW5lIHBvaW50cz0iODg0LDYyMyA3NzcsNjIzIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlPSIjMDA3ODY5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI3NzcsNjIzIDc4OS4wLDYxNy4wIDc4OS4wLDYyOS4wIiBmaWxsPSIjMDA3ODY5Ii8+PHBvbHlsaW5lIHBvaW50cz0iNDgzLDYyMyAzNzcsNjIzIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlPSIjMDA3ODY5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIzNzcsNjIzIDM4OS4wLDYxNy4wIDM4OS4wLDYyOS4wIiBmaWxsPSIjMDA3ODY5Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTAzMCw2ODMgMTAzMCw3MTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEwMzAsNzE5IDEwMjQuMCw3MDcuMCAxMDM2LjAsNzA3LjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSI4ODQsNzc5IDc3Nyw3NzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9Ijc3Nyw3NzkgNzg5LjAsNzczLjAgNzg5LjAsNzg1LjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSI0ODMsNzc5IDM3Nyw3NzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjM3Nyw3NzkgMzg5LjAsNzczLjAgMzg5LjAsNzg1LjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSI4Myw3NzkgNTUsNzc5IDU1LDQ2NyA4Myw0NjciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjgzLDQ2NyA3MS4wLDQ3My4wIDcxLjAsNDYxLjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSIxMDMwLDgzOSAxMDMwLDg5MSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iI0I1Mzg0RiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMTAzMCw4OTEgMTAyNC4wLDg3OS4wIDEwMzYuMCw4NzkuMCIgZmlsbD0iI0I1Mzg0RiIvPjxwb2x5bGluZSBwb2ludHM9Ijg4Myw5MzUgNzc3LDkzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iI0I1Mzg0RiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNzc3LDkzNSA3ODkuMCw5MjkuMCA3ODkuMCw5NDEuMCIgZmlsbD0iI0I1Mzg0RiIvPjxwb2x5bGluZSBwb2ludHM9IjQ4Myw5MzUgMzc3LDkzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iI0I1Mzg0RiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMzc3LDkzNSAzODkuMCw5MjkuMCAzODkuMCw5NDEuMCIgZmlsbD0iI0I1Mzg0RiIvPjx0ZXh0IHg9IjgzMCIgeT0iNjA0LjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDc4NjkiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiPsSQ4bunPC90ZXh0Pjx0ZXh0IHg9Ijk0NCIgeT0iNzA2LjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNBRTU3MDgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiPkNoxrBhIMSR4bunPC90ZXh0Pjx0ZXh0IHg9IjgzMCIgeT0iNzYwLjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNBRTU3MDgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiPkPDszwvdGV4dD48dGV4dCB4PSI5NDQiIHk9Ijg2Mi4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQjUzODRGIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIj5LaMO0bmc8L3RleHQ+PC9zdmc+" alt="Luồng bổ sung và so sánh tài liệu"></details>
+<h3 id="m6">BO-06 · Hạn, xác nhận và sự cố tích hợp</h3>
+<ul>
+<li><strong>Hẹn trả.</strong> Theo <a href="https://vpcp.dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=108016">thông tin thủ tục được công bố</a>, dùng mốc trong ngày tiếp nhận, trường hợp nhận sau 15 giờ mà chưa thể giải quyết ngay thì ngày làm việc kế tiếp. Kiểm thử cả 15:00 và 15:01, ngày nghỉ và lịch làm việc tại đơn vị. Hiển thị giờ Việt Nam. Lịch chính thức lấy từ hệ thống có thẩm quyền.</li>
+<li><strong>Xác nhận trực tuyến.</strong> <a href="https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-hanh-chinh.html?ma_thu_tuc=2.000635">Mô tả thủ tục 2.000635</a> có bước gửi biểu mẫu cho người yêu cầu kiểm tra và trường hợp không phản hồi sau một ngày. Lưu thời điểm gửi hợp lệ, hạn phản hồi riêng và kết quả “Hết hạn chưa phản hồi”. Chỉ cho công chức tiếp tục khi quy tắc hiệu lực cho phép. Không gán “Đã đồng ý” hoặc tự ký. Nếu gửi lỗi, chưa có căn cứ tính hạn thì đưa vào hàng đợi xử lý.</li>
+<li><strong>Có nguy cơ chậm.</strong> Cảnh báo chủ việc và quản lý trực tiếp. Nếu không kịp hẹn, lập phiếu xin lỗi và hẹn lại, ghi lý do, thời gian mới, người xác nhận và kênh gửi. Giữ cả hạn cũ và mới. BS, NB, XM hay chờ phản hồi không tự đặt lại đồng hồ. Khi hạn phản hồi và lịch hẹn có thể xung đột, báo ngay cho quản lý để áp dụng phương án đã duyệt.</li>
+<li><strong>Mất kết nối.</strong> Mỗi lệnh gửi, thu phí, ký và phát hành có khóa chống lặp. Nếu chưa biết kết quả, tra soát theo mã giao dịch trước khi thử lại. Hệ thống nguồn chưa xác nhận thì hiển thị “Chờ đồng bộ” kèm lần cập nhật cuối. Lỗi gửi email không đảo ngược quyết định đã lưu.</li>
+<li><strong>AI hỗ trợ · P1.</strong> OCR đề xuất dữ liệu kèm vị trí trên ảnh và nguồn. Người dùng xác nhận hoặc sửa từng trường. Không có OCR vẫn xử lý thủ công được. AI không cấp quyền, kết luận điều kiện, gửi phiếu hay ký.</li>
+</ul>
+<details><summary>Luồng ký và trả kết quả · Mở sơ đồ</summary><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjEwNjYiIHZpZXdCb3g9IjAgMCAxMjYwIDEwNjYiIGZvbnQtZmFtaWx5PSJBcmlhbCI+PHRpdGxlPlRo4bqpbSDEkeG7i25oLCBrw70gc+G7kSB2w6AgdHLhuqMga+G6v3QgcXXhuqM8L3RpdGxlPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjEwNjYiIHJ4PSIwIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iMTQ2IiByeD0iMCIgZmlsbD0iIzEwMkI0OCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjQyIiB5PSIzNi40NCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNzdFMUNEIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIj5WTk9uZUdvdiBBSSAgICAgLyAgICAgSOG7mCBU4buKQ0ggICAgICDigKIgICAgICAyLjAwMDYzNTwvdGV4dD48dGV4dCB4PSI0MiIgeT0iODguMjQiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMzYiIGZvbnQtd2VpZ2h0PSI3MDAiPlRo4bqpbSDEkeG7i25oLCBrw70gc+G7kSB2w6AgdHLhuqMga+G6v3QgcXXhuqM8L3RleHQ+PHRleHQgeD0iNDIiIHk9IjEyNC40NjAwMDAwMDAwMDAwMSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjREFFNkYwIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIj5DaHV5w6puIHZpw6puIHjhu60gbMO9IHnDqnUgY+G6p3UgbMOgbSByw7UgbuG7mWkgYuG7mS4gQ2jhu4kgbGnDqm4gaOG7hyBuZ8aw4budaSBu4buZcCBraGkgY+G6p24gdGjDqm0gdGjDtG5nIHRpbiB04burIGjhu40uPC90ZXh0Pjx0ZXh0IHg9IjExNTYiIHk9IjgwLjg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjcwMCI+MDMgLyAwMzwvdGV4dD48cmVjdCB4PSIzMCIgeT0iMTY2IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjgzNCIgcng9IjAiIGZpbGw9IiNGNkY5RkQiIHN0cm9rZT0iI0RDRTZFRiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cmVjdCB4PSIzMCIgeT0iMTY2IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUiIHJ4PSIwIiBmaWxsPSIjMjM1RkE4IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSIyMDAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMzVGQTgiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPkNodXnDqm4gdmnDqm4gaOG7mSB04buLY2g8L3RleHQ+PHRleHQgeD0iMjMwIiB5PSIyMjUuNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0MDAiPsSQ4buRaSBjaGnhur91IHbDoCBs4bqtcCBk4buxIHRo4bqjbzwvdGV4dD48cmVjdCB4PSI0MzAiIHk9IjE2NiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4MzQiIHJ4PSIwIiBmaWxsPSIjRjBGOEY2IiBzdHJva2U9IiNEQ0U2RUYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHJlY3QgeD0iNDMwIiB5PSIxNjYiIHdpZHRoPSI0MDAiIGhlaWdodD0iNSIgcng9IjAiIGZpbGw9IiMwMDc4NjkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI2MzAiIHk9IjIwMC40OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzAwNzg2OSIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCI+TmfGsOG7nWkgY8OzIHRo4bqpbSBxdXnhu4FuPC90ZXh0Pjx0ZXh0IHg9IjYzMCIgeT0iMjI1LjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIj5EdXnhu4d0IGzDvSBkbyB04burIGNo4buRaSB2w6Aga8O9IHPhu5E8L3RleHQ+PHJlY3QgeD0iODMwIiB5PSIxNjYiIHdpZHRoPSI0MDAiIGhlaWdodD0iODM0IiByeD0iMCIgZmlsbD0iI0Y2RjlGRCIgc3Ryb2tlPSIjRENFNkVGIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjgzMCIgeT0iMTY2IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUiIHJ4PSIwIiBmaWxsPSIjNTc0Njk2IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMTAzMCIgeT0iMjAwLjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNTc0Njk2IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIj5WxINuIHRoxrAgdsOgIGjhu4cgdGjhu5FuZzwvdGV4dD48dGV4dCB4PSIxMDMwIiB5PSIyMjUuNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0MDAiPlBow6F0IGjDoG5oIHbDoCB0aMO0bmcgYsOhbzwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjEwMzkuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPk5nxrDhu51pIG7hu5lwIG5o4bqtbiB0aMO0bmcgYsOhbyBxdWEga8OqbmggxJHDoyDEkcSDbmcga8O9IHbDoCDEkcSDbmcgbmjhuq1wIMSR4buDIHhlbSBr4bq/dCBxdeG6oyBob+G6t2MgbMO9IGRvIGtow7RuZyDEkeG7pyDEkWnhu4F1IGtp4buHbi48L3RleHQ+PHJlY3QgeD0iODMiIHk9IjI2NyIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjRTRGMEZGIiBzdHJva2U9IiMyMzVGQTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMjMwIiB5PSIzMDQuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMzVGQTgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPlRo4bqpbSDEkeG7i25oIGjhu5Mgc8ahPC90ZXh0Pjx0ZXh0IHg9IjIzMCIgeT0iMzMxLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5UcmEgY+G7qXUgZOG7ryBsaeG7h3UgaOG7mSB04buLY2g8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSI4NCw0NjcuMCAyMzAuMCw0MDcgMzc2LDQ2Ny4wIDIzMC4wLDUyNyIgZmlsbD0iI0ZGRjBENyIgc3Ryb2tlPSIjQUU1NzA4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjIzMCIgeT0iNDczLjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQUU1NzA4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5IxrDhu5tuZyB44butIGzDvT88L3RleHQ+PHJlY3QgeD0iNDgzIiB5PSI0MjMiIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRTdFQSIgc3Ryb2tlPSIjQjUzODRGIiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjYzMCIgeT0iNDYwLjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQjUzODRGIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5EdXnhu4d0IGzDvSBkbyB04burIGNo4buRaTwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjQ4Ny43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+S2jDtG5nIMSR4bunIMSRaeG7gXUga2nhu4duIGdp4bqjaSBxdXnhur90PC90ZXh0PjxyZWN0IHg9Ijg4MyIgeT0iNDIzIiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkU3RUEiIHN0cm9rZT0iI0I1Mzg0RiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIxMDMwIiB5PSI0NjAuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNCNTM4NEYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPlBow6F0IGjDoG5oIHRow7RuZyBiw6FvPC90ZXh0Pjx0ZXh0IHg9IjEwMzAiIHk9IjQ4Ny43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+TsOqdSBsw70gZG8gxJHDoyDEkcaw4bujYyBkdXnhu4d0PC90ZXh0PjxyZWN0IHg9IjgzIiB5PSI1NzkiIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMjM1RkE4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjIzMCIgeT0iNjE2LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyQjQ4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5M4bqtcCBk4buxIHRo4bqjbyBr4bq/dCBxdeG6ozwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjY0My43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+xJDDrW5oIGvDqG0gY8SDbiBj4bupIHRyw6xuaCBrw708L3RleHQ+PHJlY3QgeD0iNDgzIiB5PSI1NzkiIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMDA3ODY5IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjYzMCIgeT0iNjE2LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyQjQ4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5YZW0geMOpdCBk4buxIHRo4bqjbzwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjY0My43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+S2nhu4NtIHRyYSBo4buTIHPGoSB0csOsbmgga8O9PC90ZXh0PjxyZWN0IHg9Ijg4MyIgeT0iNTc5IiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzU3NDY5NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIxMDMwIiB5PSI2MTYuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMDJCNDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPkPhuq1wIG5o4bqtdCB0aeG6v24gxJHhu5k8L3RleHQ+PHRleHQgeD0iMTAzMCIgeT0iNjQzLjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5IaeG7h24gY+G6pXAgxJFhbmcgY2jhu50ga8O9PC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iNDg0LDc3OS4wIDYzMC4wLDcxOSA3NzYsNzc5LjAgNjMwLjAsODM5IiBmaWxsPSIjRkZGMEQ3IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNjMwIiB5PSI3ODUuNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNBRTU3MDgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiPkR1eeG7h3Qga8O9PzwvdGV4dD48cmVjdCB4PSI4MyIgeT0iNzM1IiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNGRkYwRDciIHN0cm9rZT0iI0FFNTcwOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIyMzAiIHk9Ijc3Mi40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0FFNTcwOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+TMOgbSByw7UgbuG7mWkgYuG7mTwvdGV4dD48dGV4dCB4PSIyMzAiIHk9Ijc5OS43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+QuG7lSBzdW5nIGPEg24gY+G7qSB2w6AgdHLDrG5oIGzhuqFpPC90ZXh0PjxyZWN0IHg9IjQ4MyIgeT0iODkxIiB3aWR0aD0iMjk0IiBoZWlnaHQ9Ijg4IiByeD0iMTQiIGZpbGw9IiNEQUY2RUUiIHN0cm9rZT0iIzAwNzg2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI2MzAiIHk9IjkyOC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzAwNzg2OSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+S8O9IHPhu5Ega+G6v3QgcXXhuqM8L3RleHQ+PHRleHQgeD0iNjMwIiB5PSI5NTUuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0ODYyN0MiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiPkNodXnhu4NuIHbEg24gdGjGsDwvdGV4dD48cmVjdCB4PSI4ODMiIHk9Ijg5MSIgd2lkdGg9IjI5NCIgaGVpZ2h0PSI4OCIgcng9IjE0IiBmaWxsPSIjREFGNkVFIiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMTAzMCIgeT0iOTI4LjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA3ODY5IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIj5QaMOhdCBow6BuaCB2w6AgdHLhuqMga+G6v3QgcXXhuqM8L3RleHQ+PHRleHQgeD0iMTAzMCIgeT0iOTU1Ljc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDg2MjdDIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIj5Ww6BvIHPhu5UsIMSRw7NuZyBk4bqldSB2w6AgYsOhbyB0aW48L3RleHQ+PHJlY3QgeD0iODgzIiB5PSIyNjciIHdpZHRoPSIyOTQiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI0ZGRjBENyIgc3Ryb2tlPSIjQUU1NzA4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjEwMzAiIHk9IjMwNC40NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0FFNTcwOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCI+VGjDtG5nIGLDoW8gYuG7lSBzdW5nPC90ZXh0Pjx0ZXh0IHg9IjEwMzAiIHk9IjMzMS43OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ4NjI3QyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCI+Q2h1eeG7g24gxJHhur9uIHPGoSDEkeG7kyAwMjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIyMzAsMzU1IDIzMCw0MDciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiM0ODYyN0MiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjIzMCw0MDcgMjI0LjAsMzk1LjAgMjM2LjAsMzk1LjAiIGZpbGw9IiM0ODYyN0MiLz48cG9seWxpbmUgcG9pbnRzPSIzNzYsNDY3IDQ4Myw0NjciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNCNTM4NEYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjQ4Myw0NjcgNDcxLjAsNDczLjAgNDcxLjAsNDYxLjAiIGZpbGw9IiNCNTM4NEYiLz48cG9seWxpbmUgcG9pbnRzPSI3NzcsNDY3IDg4Myw0NjciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNCNTM4NEYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9Ijg4Myw0NjcgODcxLjAsNDczLjAgODcxLjAsNDYxLjAiIGZpbGw9IiNCNTM4NEYiLz48cG9seWxpbmUgcG9pbnRzPSIyMzAsNTI3IDIzMCw1NzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjIzMCw1NzkgMjI0LjAsNTY3LjAgMjM2LjAsNTY3LjAiIGZpbGw9IiMwMDc4NjkiLz48cG9seWxpbmUgcG9pbnRzPSIzNzcsNjIzIDQ4Myw2MjMiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiM0ODYyN0MiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjQ4Myw2MjMgNDcxLjAsNjI5LjAgNDcxLjAsNjE3LjAiIGZpbGw9IiM0ODYyN0MiLz48cG9seWxpbmUgcG9pbnRzPSI3NzcsNjIzIDg4Myw2MjMiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiM0ODYyN0MiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9Ijg4Myw2MjMgODcxLjAsNjI5LjAgODcxLjAsNjE3LjAiIGZpbGw9IiM0ODYyN0MiLz48cG9seWxpbmUgcG9pbnRzPSI2MzAsNjY3IDYzMCw3MTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiM0ODYyN0MiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjYzMCw3MTkgNjI0LjAsNzA3LjAgNjM2LjAsNzA3LjAiIGZpbGw9IiM0ODYyN0MiLz48cG9seWxpbmUgcG9pbnRzPSI0ODQsNzc5IDM3Nyw3NzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjM3Nyw3NzkgMzg5LjAsNzczLjAgMzg5LjAsNzg1LjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSI4Myw3NzkgNTUsNzc5IDU1LDYyMyA4Myw2MjMiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiNBRTU3MDgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjgzLDYyMyA3MS4wLDYyOS4wIDcxLjAsNjE3LjAiIGZpbGw9IiNBRTU3MDgiLz48cG9seWxpbmUgcG9pbnRzPSI2MzAsODM5IDYzMCw4OTEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjYzMCw4OTEgNjI0LjAsODc5LjAgNjM2LjAsODc5LjAiIGZpbGw9IiMwMDc4NjkiLz48cG9seWxpbmUgcG9pbnRzPSI3NzcsOTM1IDg4Myw5MzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2U9IiMwMDc4NjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9Ijg4Myw5MzUgODcxLjAsOTQxLjAgODcxLjAsOTI5LjAiIGZpbGw9IiMwMDc4NjkiLz48cG9seWxpbmUgcG9pbnRzPSI4NCw0NjcgNTUsNDY3IDU1LDI0OCAxMDMwLDI0OCAxMDMwLDI2NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZT0iI0FFNTcwOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMTAzMCwyNjcgMTAyNC4wLDI1NS4wIDEwMzYuMCwyNTUuMCIgZmlsbD0iI0FFNTcwOCIvPjx0ZXh0IHg9IjQzMCIgeT0iNDQ3LjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNCNTM4NEYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiPktow7RuZyDEkeG7pzwvdGV4dD48dGV4dCB4PSIzMjgiIHk9IjU1MC4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA3ODY5IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIj7EkOG7pyDEkWnhu4F1IGtp4buHbjwvdGV4dD48dGV4dCB4PSI0MzAiIHk9Ijc2MC4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQUU1NzA4IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIj5Mw6BtIHLDtTwvdGV4dD48dGV4dCB4PSI2OTYiIHk9Ijg2Mi4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA3ODY5IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIj5EdXnhu4d0PC90ZXh0Pjx0ZXh0IHg9IjYzMCIgeT0iMjgwLjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNBRTU3MDgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiPkPhuqduIG5nxrDhu51pIGTDom4gYuG7lSBzdW5nPC90ZXh0Pjwvc3ZnPg==" alt="Luồng ký và trả kết quả"></details>
+<p>Các sơ đồ trên giữ nguyên bản đề xuất ban đầu. Khi xây dựng, dùng bảng BO-04 đến BO-06 cho các nhánh chi tiết, đặc biệt B3 và hai loại từ chối.</p>
+<h2 id="m7">2. Front App · Nộp, theo dõi và nhận kết quả</h2>
+<h3 id="m8">FA-01 · Nộp đúng trường hợp</h3>
+<p><strong>Trang đầu.</strong> Tìm “trích lục khai sinh” dẫn tới “Cấp bản sao Giấy khai sinh”. Trước khi bắt đầu, giải thích đây là bản sao của sự kiện đã đăng ký. Hiển thị cơ quan dự kiến giải quyết, kênh nhận, phí dự kiến, căn cứ miễn nếu có, thời gian và đầu mối hỗ trợ. Người cần đăng ký lần đầu hoặc sửa nội dung sổ được hướng dẫn chọn thủ tục khác.</p>
+<section><table>
+<thead>
+<tr>
+<th>Bước trên điện thoại</th>
+<th>Quyết định người dân cần đưa ra</th>
+<th>Phản hồi của ứng dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Người nộp</td>
+<td>Đăng nhập, chọn “Cho tôi” hoặc “Theo ủy quyền”. Xác nhận người có thông tin khai sinh.</td>
+<td>Tách hai người trên màn hình. Nộp thay hiển thị riêng điều kiện cần văn bản và điều kiện chứng thực theo quy tắc đã duyệt. Không suy diễn quyền đại diện từ quan hệ gia đình.</td>
+</tr>
+<tr>
+<td>2 · Thông tin và giấy tờ</td>
+<td>Kiểm tra thông tin có sẵn, bổ sung dữ liệu thiếu, chọn số bản, quầy nhận và đính kèm tài liệu.</td>
+<td>Hiện nguồn từng trường, cho báo sai, lưu nháp và tiếp tục. Nếu đổi tư cách, tính lại danh sách, cảnh báo trước khi bỏ tài liệu khỏi nháp.</td>
+</tr>
+<tr>
+<td>3 · Kiểm tra và gửi</td>
+<td>Xem bản tóm tắt, mở từng tệp, kiểm tra tên người nhận, số bản và nghĩa vụ phí. Xác nhận rồi gửi.</td>
+<td>Hiện số mục bắt buộc còn thiếu và liên kết tới từng lỗi. Đang xử lý thanh toán thì cho tra soát. Sau gửi, hiển thị mã tham chiếu và nút theo dõi.</td>
+</tr>
+</tbody>
+</table></section>
+<p>Người nộp chỉ mở được hồ sơ thuộc quyền truy cập hiện tại. Mã tra cứu đơn lẻ không mở được tài liệu. Khi quyền đại diện hết hiệu lực hoặc bị thu hồi, dừng quyền truy cập theo chính sách và chuyển công chức xác minh quyền nhận. Hỗ trợ bàn phím, trình đọc màn hình, chữ phóng lớn và nhãn bằng chữ cho mọi trạng thái.</p>
+<h3 id="m9">FA-02 · Tiến độ và reporting line</h3>
+<p>Khi khai, đếm số bước và trường đã hoàn tất. Sau gửi, thay phần trăm bằng các mốc <strong>Đã gửi → Tiếp nhận → Đối chiếu → Kiểm tra biểu mẫu → Ký → Trả kết quả</strong>. Mỗi mốc có thời gian thực tế, trạng thái, đơn vị và tài liệu công khai nếu có. Bước quay lại tạo dòng mới trong lịch sử. Không xóa mốc cũ hoặc hiển thị 100% ngay lúc ký.</p>
+<p><strong>Mẫu màn hình của An khi chuyên viên đang sửa phiếu trình</strong></p>
+<blockquote>
+<p><strong>HS-001 · Đang rà soát nội bộ</strong><br />
+Cập nhật lúc 10:22 ngày 22/12/2026 · Bạn chưa cần làm gì.<br />
+Đang phụ trách · Bình, công chức hộ tịch, đơn vị X<br />
+Quản lý trực tiếp · Dung, tổ trưởng hộ tịch<br />
+Bước tiếp theo · Trình Hà, người có thẩm quyền ký<br />
+Hẹn trả · 15:30 ngày 22/12/2026 tại quầy 2<br />
+<strong>Xem các lần xử lý</strong> · <strong>Liên hệ đầu mối Một cửa</strong></p>
+</blockquote>
+<p>Tên trong mẫu là tên giả để minh họa chế độ được phép công khai. Cấu hình mặc định chỉ hiển thị chức danh, đơn vị và kênh công vụ. Có thể hiển thị tên công chức và quản lý khi đơn vị duyệt phạm vi công khai. Nếu chưa phân công thì ghi “Đang chờ phân công tại đơn vị X”. Nếu cấp ký chưa được xác định thì hiển thị vai trò dự kiến. Không tự điền tên người theo sơ đồ tổ chức.</p>
+<p><strong>Quy tắc đồng bộ.</strong> Bản ghi công khai lấy người phụ trách từ nhiệm vụ còn hiệu lực, quản lý từ quan hệ báo cáo tại thời điểm đó và bước tiếp theo từ tuyến nghiệp vụ của hồ sơ. Giao lại việc phải cập nhật cả người phụ trách lẫn cấp giám sát dù tên bước không đổi. Mốc lịch sử lưu thông tin tại thời điểm xảy ra và vẫn áp dụng giới hạn công khai hiện hành. Người dân chỉ xem nhánh liên quan đến hồ sơ của mình, không xem toàn bộ danh bạ công chức.</p>
+<section><table>
+<thead>
+<tr>
+<th>Back Office</th>
+<th>Nội dung An nhìn thấy</th>
+<th>Thao tác chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0 · Bản nháp</td>
+<td>Bước 2/3, còn thiếu thông tin nào</td>
+<td>Tiếp tục khai</td>
+</tr>
+<tr>
+<td>B1 · Đã gửi</td>
+<td>Đã gửi, chờ kiểm tra tiếp nhận. Có mã gửi, chưa có giấy tiếp nhận.</td>
+<td>Xem bản đã gửi</td>
+</tr>
+<tr>
+<td>B2 · Tiếp nhận và đối chiếu</td>
+<td>Mốc tiếp nhận, mã chính thức, phiếu nếu có, người phụ trách và lịch hẹn</td>
+<td>Xem tiến độ</td>
+</tr>
+<tr>
+<td>XM · Xác minh</td>
+<td>Đang xác minh tại đơn vị xử lý, lịch hẹn hiện hành</td>
+<td>Xem cập nhật hoặc phiếu hẹn lại</td>
+</tr>
+<tr>
+<td>BS · Bổ sung</td>
+<td>Cần bổ sung, số mục, thời hạn theo phiếu và người hướng dẫn</td>
+<td>Sửa đúng mục</td>
+</tr>
+<tr>
+<td>B3 · Kiểm tra</td>
+<td>Biểu mẫu chờ kiểm tra, hạn phản hồi và hướng dẫn nếu không phản hồi</td>
+<td>Xác nhận hoặc báo sai</td>
+</tr>
+<tr>
+<td>B4 · Trình ký</td>
+<td>Đang chờ người có thẩm quyền ký, đơn vị trình và cấp ký</td>
+<td>Xem tuyến xử lý</td>
+</tr>
+<tr>
+<td>NB · Trả nội bộ</td>
+<td>Đang rà soát nội bộ, đơn vị hiện giữ việc, không yêu cầu người dân sửa</td>
+<td>Xem lịch sử</td>
+</tr>
+<tr>
+<td>B5 · Phát hành</td>
+<td>Đã ký, đang chuyển đến quầy. Chưa cần đến nhận.</td>
+<td>Xem điểm trả dự kiến</td>
+</tr>
+<tr>
+<td>B6 · Có thể nhận</td>
+<td>Đã sẵn sàng, địa điểm, giờ làm việc, số bản và hướng dẫn nhận</td>
+<td>Xem hướng dẫn nhận</td>
+</tr>
+<tr>
+<td>B7 · Đã giao</td>
+<td>Thời gian giao, số bản thực nhận và biên nhận được phép xem</td>
+<td>Xem biên nhận, báo sai lệch</td>
+</tr>
+<tr>
+<td>TC1 hoặc TC2</td>
+<td>Hiện đúng “Từ chối tiếp nhận” hoặc “Từ chối giải quyết”, lý do và cơ quan phát hành</td>
+<td>Mở văn bản, xem hướng dẫn và đầu mối hỗ trợ</td>
+</tr>
+</tbody>
+</table></section>
+<h3 id="m10">FA-03 · Sửa đúng mục và phản hồi biểu mẫu</h3>
+<ol>
+<li>An nhận thông báo có cập nhật. Sau đăng nhập, ứng dụng mở phiếu của đúng hồ sơ và hiển thị <strong>“Văn bản ủy quyền · Trang 1 bị cắt mất phần chữ ký. Chụp đủ bốn góc của trang 1 rồi thay ảnh. Các mục khác đã được giữ lại.”</strong></li>
+<li>Bấm “Thay ảnh trang 1” mở đúng tệp, có vùng đánh dấu kèm mô tả bằng chữ. Xem trước ảnh mới và danh sách thay đổi. Chỉ các mục được phép sửa và trường phụ thuộc được mở. Thay đổi trường liên quan phải kiểm tra lại trước khi gửi.</li>
+<li>An xác nhận gửi. Ứng dụng giữ mã, cấp biên nhận lần bổ sung và ghi “Đã gửi lại, đang chờ kiểm tra”. Một lần bấm lại do mạng chậm không được tạo vòng mới. Mục chỉ chuyển thành “Đã chấp nhận” sau khi công chức kiểm tra.</li>
+<li>Tại B3, An xem biểu mẫu có nhãn “Bản để kiểm tra, chưa phải kết quả”. Chọn “Thông tin đúng” hoặc “Báo sai thông tin” rồi chọn trường và ghi ý kiến. Hệ thống gắn phản hồi với đúng phiên bản. Nếu có bản mới trong lúc An đang xem, yêu cầu mở bản mới trước khi xác nhận. Góp ý không trực tiếp thay đổi thông tin trong sổ.</li>
+<li>Khi trạng thái chuyển sang B6, An thấy hướng dẫn đến nhận. Trường hợp đã ký nhưng chưa bàn giao, không gửi lời mời đến quầy. B7 chỉ xuất hiện khi có biên nhận giao thực tế.</li>
+</ol>
+<p><strong>Kênh liên lạc.</strong> Hộp thư ứng dụng lưu phiếu chính thức theo mã. Email hoặc SMS nhắc có cập nhật chỉ kèm thông tin tối thiểu và đường dẫn đăng nhập. Biểu mẫu và phiếu bắt buộc gửi qua kênh điện tử chính thức được cơ quan cấu hình, có xác nhận gửi. Lỗi kênh tạo việc theo dõi cho cán bộ. Nút hỗ trợ đính kèm mã hồ sơ sau khi người dùng đồng ý. P1 cho phép hỏi bằng giọng nói và xem bản phiên âm trước khi gửi.</p>
+<h3 id="m11">FA-04 · Cam kết dữ liệu giữa hai giao diện</h3>
+<section><table>
+<thead>
+<tr>
+<th>Dữ liệu công khai</th>
+<th>Nguồn và quy tắc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mã, phiên bản và thời gian</td>
+<td>Mỗi cập nhật có mã hồ sơ, số thứ tự sự kiện, phiên bản công khai, thời điểm nguồn xác nhận và lần đồng bộ cuối. Sự kiện đến trễ không ghi đè phiên bản mới.</td>
+</tr>
+<tr>
+<td>Trách nhiệm</td>
+<td>Đơn vị, chức danh, tên được phép công bố, cấp giám sát, bước tiếp, kênh liên hệ lấy từ BO-01. Không gửi số điện thoại cá nhân hoặc mã tài khoản nội bộ xuống trình duyệt.</td>
+</tr>
+<tr>
+<td>Việc cần làm</td>
+<td>Loại hành động, mã phiếu, mục phải sửa, phiên bản và hạn phản hồi. Chỉ mở nút khi lệnh tương ứng còn hợp lệ với tài khoản hiện tại.</td>
+</tr>
+<tr>
+<td>Lịch và tài liệu</td>
+<td>Hẹn cũ, hẹn mới, lý do công khai, tham chiếu bản được phép xem. Không trả ghi chú riêng, dự thảo nội bộ, nguồn tra cứu thô hay hồ sơ khác trong dữ liệu giao diện.</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Mục tiêu nghiệm thu P0 đề xuất.</strong> Trong môi trường thử bình thường, ít nhất 95% cập nhật có thể xem trên Front App trong 60 giây kể từ khi Back Office ghi thành công. Đo từ nhật ký hai hệ thống. Nếu mất đồng bộ, hiển thị thời điểm cập nhật gần nhất và nút thử lại. Trước mọi hành động làm thay đổi dữ liệu, kiểm tra trạng thái thực trên máy chủ.</p>
+<h2 id="m12">3. Audit · Truy vết và báo cáo hiệu quả</h2>
+<h3 id="m13">AU-01 · Dữ liệu lưu trong cơ sở dữ liệu</h3>
+<p>Dùng cơ sở dữ liệu quan hệ cho hồ sơ, các phiên bản dữ liệu cấu trúc, quan hệ quản lý, quyền, nhận xét, quyết định và lịch sử. Tệp PDF, ảnh và bản ký đặt trong kho tệp riêng có phiên bản. DB lưu mã đối tượng, phiên bản, giá trị kiểm tra toàn vẹn, loại tệp, nguồn và chính sách truy cập. Không dùng hộp thư làm bằng chứng duy nhất.</p>
+<section><table>
+<thead>
+<tr>
+<th>Nhóm bảng đề xuất</th>
+<th>Thông tin cần truy vấn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>account, position, org_unit, reporting_edge, authority_grant</td>
+<td>Người, vị trí, tuyến quản lý, loại thẩm quyền, căn cứ giao quyền, thời gian hiệu lực và lịch sử thay đổi.</td>
+</tr>
+<tr>
+<td>procedure_version, workflow_step, public_mapping</td>
+<td>Phiên bản thủ tục, điều kiện chuyển, vai trò được phép, mẫu phiếu, quy tắc hạn và trường công khai.</td>
+</tr>
+<tr>
+<td>case_record, submission, task, assignment_history</td>
+<td>Một hồ sơ có nhiều lần gửi và nhiệm vụ. Lưu phiên bản cha, chủ việc, đơn vị, thời gian nhận và trả, bước quay lại, hạn gốc và hiện hành.</td>
+</tr>
+<tr>
+<td>document_version, evidence_link, review_item</td>
+<td>Bản tệp, trường, trang, vùng, nguồn tra cứu, ai xác minh, kết luận, vòng bổ sung và căn cứ đóng mục.</td>
+</tr>
+<tr>
+<td>comment_revision, notice, citizen_response</td>
+<td>Nội dung từng phiên bản, tác giả, phạm vi xem, hội thoại, bản công khai đã phát hành, phản hồi của người dân và phiên bản được xác nhận.</td>
+</tr>
+<tr>
+<td>decision, signature, fee_transaction, delivery</td>
+<td>Người đề xuất, người quyết định, quyền áp dụng, tài liệu đã ký, trạng thái phí, phát hành, số bản và xác nhận giao.</td>
+</tr>
+<tr>
+<td>audit_event, outbox, public_event, export_job</td>
+<td>Hành vi, gửi thông báo, phiên bản đã hiển thị, trạng thái đồng bộ, người xuất, mục đích và bộ lọc.</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Một sự kiện phải trả lời được</strong> ai thao tác, với vai trò nào, ở đơn vị nào, nhân danh ai nếu có, vào thời điểm nào, trên đối tượng và phiên bản nào, thực hiện hành động gì, lý do, kết quả và thay đổi trước/sau. Lưu mã sự kiện duy nhất, mã giao dịch liên kết, thứ tự trong hồ sơ, mã nhiệm vụ, phiên bản quy trình, quyền áp dụng, mã nhận xét và tham chiếu bằng chứng. Nội dung nhạy cảm nằm trong bản ghi có phân quyền, không nhân bản vào mọi dòng nhật ký.</p>
+<p><strong>Tính toàn vẹn.</strong> Chuyển bước, quyết định, nhật ký và hàng đợi phát thông báo được ghi cùng giao dịch. Nếu ghi nhật ký thất bại thì không chuyển bước. Hành động bị từ chối có nhật ký riêng dù nghiệp vụ không thay đổi. Ghi cả đọc tài liệu, tải tệp, đổi quyền, truy cập nhật ký và xuất báo cáo. Tài khoản ứng dụng chỉ được thêm sự kiện. Sửa sai bằng bản ghi đính chính liên kết sự kiện cũ. Đối soát bản lưu độc lập định kỳ và cảnh báo khi khuyết thứ tự. Áp dụng thời hạn lưu, khóa lưu giữ khi kiểm tra và xử lý hết hạn theo chính sách được phê duyệt cho từng nhóm dữ liệu.</p>
+<h3 id="m14">AU-02 · Tra cứu của kiểm soát viên</h3>
+<p>Lọc theo mã hồ sơ, thời gian, thủ tục, đơn vị tại thời điểm xử lý, tài khoản, vai trò, loại quyết định, lý do và trạng thái. Chọn một dòng để xem thay đổi, căn cứ giao quyền tại thời điểm đó, nhận xét đúng phiên bản, bằng chứng, người nhận bước kế và nội dung đã gửi dân. Quyền xem báo cáo tổng hợp không tự mở quyền đọc hồ sơ chi tiết.</p>
+<p><strong>Bản ghi minh họa · HS-001 · 22/12/2026 · Giờ Việt Nam</strong></p>
+<section><table>
+<thead>
+<tr>
+<th>Giờ</th>
+<th>Người thực hiện</th>
+<th>Sự kiện và bằng chứng</th>
+<th>Người dân thấy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:05</td>
+<td>An</td>
+<td>Gửi lần 1, UQ-01 v1</td>
+<td>Đã gửi</td>
+</tr>
+<tr>
+<td>08:14</td>
+<td>Mai</td>
+<td>Phát hành phiếu BS-01, thiếu chữ ký trong ảnh, EV-01</td>
+<td>Thay ảnh trang 1</td>
+</tr>
+<tr>
+<td>08:29</td>
+<td>An</td>
+<td>Gửi lần 2, UQ-01 v2, giữ nguyên các mục khác</td>
+<td>Chờ kiểm tra lại</td>
+</tr>
+<tr>
+<td>08:36</td>
+<td>Mai</td>
+<td>Đóng EV-01, tiếp nhận, chuyển Bình, hẹn 15:30</td>
+<td>Đã tiếp nhận</td>
+</tr>
+<tr>
+<td>09:05</td>
+<td>Bình</td>
+<td>Đối chiếu xong, gửi biểu mẫu BM-01 v1</td>
+<td>Kiểm tra thông tin</td>
+</tr>
+<tr>
+<td>09:12</td>
+<td>An</td>
+<td>Xác nhận BM-01 v1</td>
+<td>Đã xác nhận</td>
+</tr>
+<tr>
+<td>10:10</td>
+<td>Bình</td>
+<td>Trình Hà, phiếu trình PT-01 v1 ghi một bản</td>
+<td>Chờ ký</td>
+</tr>
+<tr>
+<td>10:22</td>
+<td>Hà</td>
+<td>Trả Bình. Nhận xét nội bộ C-07 “Yêu cầu hai bản, phiếu trình ghi một. Kiểm tra lại số lượng.”</td>
+<td>Đang rà soát nội bộ</td>
+</tr>
+<tr>
+<td>10:36</td>
+<td>Bình</td>
+<td>Sửa PT-01 v2 thành hai bản, đóng C-07, trình lại. BM-01 v1 không đổi.</td>
+<td>Chờ ký</td>
+</tr>
+<tr>
+<td>10:45</td>
+<td>Hà</td>
+<td>Ký kết quả KQ-01 v1 theo phân quyền Q-05, gắn PT-01 v2</td>
+<td>Đang phát hành</td>
+</tr>
+<tr>
+<td>11:00</td>
+<td>Mai</td>
+<td>Quầy xác nhận nhận đủ hai bản</td>
+<td>Mời nhận kết quả</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>Mai</td>
+<td>Giao hai bản cho An, biên nhận GN-01</td>
+<td>Đã giao</td>
+</tr>
+</tbody>
+</table></section>
+<p>Trong ca này, có một lần bổ sung và một lần trả nội bộ. An chờ lấy kết quả từ 11:00 đến 14:00. Ba giờ này cần được tách khỏi thời gian cơ quan chuẩn bị kết quả. Từ 08:36 tới 11:00 là 144 phút theo đồng hồ, trong đó 7 phút chờ An xác nhận. Không suy ra thời gian thao tác thực từ hai mốc trạng thái.</p>
+<h3 id="m15">AU-03 · Báo cáo và xuất dữ liệu</h3>
+<p><strong>Hai chế độ.</strong> Kiểm soát viên mở “Lịch sử hồ sơ” để truy trách nhiệm hoặc “Hiệu quả xử lý” để xem xu hướng theo ngày, bước, người, đơn vị và cấp quản lý. Nhấp chỉ số để xem danh sách hồ sơ cấu thành nếu được phép. Tổng hợp theo cây đơn vị tại thời điểm phát sinh. Đếm mã hồ sơ duy nhất khi cộng lên cấp trên để tránh đếm hai lần hồ sơ chuyển đơn vị.</p>
+<section><table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Cách tính và cách đọc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tồn và quá hạn</td>
+<td>Tại thời điểm chốt, đếm hồ sơ chưa kết thúc theo bước. Đếm riêng hồ sơ đã qua hạn, chưa sẵn sàng và hồ sơ thiếu hạn. Tách nhóm chờ dân.</td>
+</tr>
+<tr>
+<td>Đúng hẹn</td>
+<td>Trong nhóm có kết quả sẵn sàng trong kỳ và có hạn, số hồ sơ đạt B6 đúng hoặc trước hạn chia tổng nhóm. Báo cáo riêng theo hạn ban đầu và hạn hiện hành. Đây là chỉ số vận hành, đối chiếu thêm mốc trả chính thức khi báo cáo hành chính.</td>
+</tr>
+<tr>
+<td>Thời gian xử lý</td>
+<td>Trung vị và P90 từ tiếp nhận đến B6. Hiện riêng thời gian chờ xác nhận, chờ bổ sung, chờ ký, chờ nhận và xác minh. Hợp nhất khoảng thời gian trùng trước khi trừ.</td>
+</tr>
+<tr>
+<td>Bổ sung lặp</td>
+<td>Trong hồ sơ đã kết thúc kỳ này từng có BS, số hồ sơ có ít nhất hai phiếu BS khác nhau chia tổng nhóm. Gửi lại cùng phiếu không tính thêm.</td>
+</tr>
+<tr>
+<td>Trả nội bộ</td>
+<td>Số hồ sơ từng bị NB chia số hồ sơ từng trình ký trong cùng nhóm kết thúc. Có thêm số lượt NB theo mã nguyên nhân và bước trả về.</td>
+</tr>
+<tr>
+<td>Từ chối và quyết định</td>
+<td>Đếm TC1 trên nhóm có quyết định tiếp nhận hoặc TC1. Đếm TC2 trên nhóm B7 hoặc TC2. Cho xem ai ký loại quyết định nào và căn cứ áp dụng.</td>
+</tr>
+<tr>
+<td>Công sức trực tiếp</td>
+<td>Tổng thời gian phiên thao tác chủ động của công chức chia số hồ sơ hoàn tất có dữ liệu hợp lệ. Nếu chưa đo được thì hiển thị “Chưa có dữ liệu”. Không lấy thời gian mở tab làm giờ công.</td>
+</tr>
+</tbody>
+</table></section>
+<p>Mọi tỷ lệ hiển thị tử số, mẫu số và nhóm bị loại. Mẫu bằng 0 hiển thị “Không đủ dữ liệu”. Tách tự nộp và nộp thay, không xếp hạng cá nhân chỉ từ số hồ sơ hoàn tất. Theo <a href="ONEGOV-v2.md">đề xuất ban đầu</a>, mục tiêu thí điểm là giảm 25% tương đối tỷ lệ bổ sung lặp và 4 phút thao tác mỗi hồ sơ so với nhóm tương đương. Đây là giả thuyết cần đo.</p>
+<p><strong>Xuất CSV UTF-8.</strong> Chọn khoảng thời gian, múi giờ, đơn vị, thủ tục, nhóm hồ sơ và mục đích. Mặc định chỉ xuất số liệu tổng hợp kèm thời điểm chốt, bộ lọc và định nghĩa chỉ số. Xuất chi tiết phải kiểm tra lại quyền lúc tạo và tải, ẩn thông tin định danh theo cấu hình, không kèm ảnh hay nội dung nhận xét riêng theo mặc định. Ghi người xuất, phạm vi, số dòng, thời điểm, lượt tải và hạn sử dụng. Thu hồi liên kết khi mất quyền.</p>
+<h3 id="m16">AU-04 · Kịch bản nghiệm thu liên thông</h3>
+<section><table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Thao tác thử</th>
+<th>Điều kiện đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>Người dân tự nộp, hồ sơ đầy đủ, xác nhận và nhận tại quầy</td>
+<td>Không hỏi văn bản ủy quyền. Một mã xuyên suốt, đúng tuyến B1–B7, không có BS.</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>Chạy HS-001 từ đầu tới cuối</td>
+<td>Hai lần gửi, một BS, một NB, hai lần trình, một kết quả, đúng hai bản. An không thấy C-07 hoặc nút bổ sung ở NB.</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>Chuyển Bình sang chuyên viên khác thuộc tổ khác khi đang B2</td>
+<td>Front App đổi cả đầu mối và quản lý theo quyền công khai. Nhật ký trước đó vẫn ghi Bình và tổ cũ.</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>Dung thử ký khi chỉ có quyền quản lý. Hà mở bản cũ hoặc quyền đã hết hạn rồi ký</td>
+<td>Cả ba thao tác bị chặn và có dấu vết. Không sinh văn bản hoặc thông báo mới.</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>An báo sai biểu mẫu, chuyên viên gửi phiên bản mới, An xác nhận từ màn hình cũ</td>
+<td>Không chấp nhận phản hồi cũ cho bản mới. Chỉ cho trình phiên bản hợp lệ.</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>Hết hạn phản hồi, gửi biểu mẫu lỗi hoặc hồ sơ có nguy cơ trễ</td>
+<td>Phân biệt ba tình huống. Không tự xác nhận. Hẹn lại có lý do, phiếu và hai mốc hẹn truy được.</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>Thực hiện TC1 và TC2 trên hai hồ sơ riêng</td>
+<td>Đúng loại phiếu, đúng người quyết định, đúng giai đoạn và hướng dẫn công khai. Không có kết quả đã cấp.</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>Hai cán bộ nhận việc cùng lúc, gửi lại lệnh ký hoặc nhận sự kiện cũ sau sự kiện mới</td>
+<td>Một chủ việc, một lần ký hợp lệ, không lùi tiến độ, không gửi thông báo trùng.</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>Người khác mở mã của An, kiểm soát viên ngoài đơn vị thử tải và người dân xem thông báo</td>
+<td>Chặn truy cập ngoài phạm vi. Không lộ tệp, ghi chú, nội dung khai sinh hay thông tin liên hệ riêng.</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Kiểm soát viên truy C-07 và xuất báo cáo chỉ gồm HS-001</td>
+<td>Thấy Hà trả lúc 10:22, Bình sửa lúc 10:36 và Hà ký lúc 10:45. Đúng hẹn 1/1, bổ sung lặp 0/1, trả nội bộ 1/1, thời gian 144 phút.</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>Dịch vụ tra cứu mất kết nối, phí chưa đối soát hoặc ghi nhật ký thất bại</td>
+<td>Không từ chối vì lỗi kỹ thuật, không thu hoặc ký lặp, không có chuyển bước thiếu nhật ký.</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Điều kiện mở thí điểm.</strong> Chạy đạt T01–T11 bằng dữ liệu mô phỏng. Đơn vị nghiệp vụ duyệt tuyến, danh mục hồ sơ, biểu mẫu, phí, cách tính hạn và thẩm quyền. Đầu mối bảo vệ dữ liệu duyệt phạm vi công khai tên, quyền tra cứu, thời hạn lưu và xuất dữ liệu. Đội tích hợp đối soát mốc chính thức, kênh xác nhận và cơ chế khôi phục. Dừng thử nếu lộ dữ liệu, quyết định sai quyền hoặc mất dấu vết quyết định.</p>
+<p><strong>Mốc cần rà soát.</strong> <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=218094&amp;orggroupid=1&amp;pageid=27160">Luật Hộ tịch số 03/2026/QH16</a> có hiệu lực từ 01/03/2027. Trước khi áp dụng phiên bản mới, rà lại quy trình, biểu mẫu, tài liệu điện tử và <a href="https://xaydungchinhsach.chinhphu.vn/toan-van-luat-ho-tich-so-03-2026-qh16-119260527163142286.htm">quy định chuyển tiếp</a>. Không tự chuyển các hồ sơ đang giải quyết sang quy tắc mới chỉ vì ngày hệ thống thay đổi.</p>
+</article></main><script>let closed=[];onbeforeprint=()=>{closed=[...document.querySelectorAll("details:not([open])")];closed.forEach(d=>d.open=true)};onafterprint=()=>closed.forEach(d=>d.open=false)</script></body></html>
